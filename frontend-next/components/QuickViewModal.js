@@ -7,6 +7,7 @@ import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
 import { usePriceVisibility, isPriceVisible } from '../context/PriceVisibilityContext';
 import { toast } from 'sonner';
+import { productBrand } from '../lib/brand.config';
 import NotifyMeButton from './NotifyMeButton';
 import PartnershipCTAButton from './PartnershipCTAButton';
 
@@ -189,7 +190,7 @@ export default function QuickViewModal({ product, isOpen, onClose }) {
             <div className="p-6 md:p-8 flex flex-col">
               {/* Category */}
               <span className="text-sm font-medium mb-2" style={{ color: '#D4AF37' }}>
-                {product.category || 'Sacred Luxury Blend'}
+                {productBrand(product.category)} · {product.category || 'Sacred Luxury Blend'}
               </span>
               
               {/* Product Name */}

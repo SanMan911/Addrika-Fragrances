@@ -20,6 +20,16 @@
 
 const NAME = 'AAROHMM';                        // ← flip this to rename everywhere
 const LEGAL_NAME = 'Centraders (India) Private Limited';
+
+// Per-variant retail brand: dhoop → Aarohmm; agarbatti & bakhoor → Addrika.
+const PRODUCT_BRANDS = { agarbatti: 'Addrika', dhoop: 'Aarohmm', bakhoor: 'Addrika' };
+const productBrand = (category) => {
+  const cat = (category || '').toLowerCase();
+  if (PRODUCT_BRANDS[cat]) return PRODUCT_BRANDS[cat];
+  if (cat.startsWith('agarbatti') || cat.startsWith('bakhoor')) return 'Addrika';
+  if (cat.startsWith('dhoop')) return 'Aarohmm';
+  return 'Aarohmm';
+};
 const TAGLINE = 'Where Fragrance Becomes Atmosphere…';
 const DOMAIN = 'centraders.com';
 const INSTAGRAM_HANDLE = '@aarohmm.fragrances';
@@ -127,3 +137,4 @@ const BRAND = {
 module.exports = BRAND;
 module.exports.default = BRAND;
 module.exports.BRAND = BRAND;
+module.exports.productBrand = productBrand;

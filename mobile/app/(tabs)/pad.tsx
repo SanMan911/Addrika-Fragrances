@@ -11,7 +11,7 @@ import {
   View,
 } from 'react-native';
 import { apiFetch } from '../../lib/api';
-import { usePad } from '../../lib/pad';
+import { usePad, productBrand } from '../../lib/pad';
 import { fetchPricesVisible } from '../../lib/prices';
 import { colors, inr, radius, shadow, space, type } from '../../lib/theme';
 
@@ -351,6 +351,7 @@ export default function OrderPadScreen() {
                       sizeLabel: l.sizeLabel,
                       indicativePricePerBox: l.indicativePricePerBox,
                       imageUrl: l.imageUrl,
+                      category: l.category,
                     },
                     l.boxes - 0.5
                   )
@@ -379,6 +380,7 @@ export default function OrderPadScreen() {
                       sizeLabel: l.sizeLabel,
                       indicativePricePerBox: l.indicativePricePerBox,
                       imageUrl: l.imageUrl,
+                      category: l.category,
                     },
                     l.boxes + 0.5
                   )
@@ -488,7 +490,12 @@ export default function OrderPadScreen() {
         }}
       >
         <Text style={{ ...type.micro, color: colors.textMuted, marginBottom: space.sm }}>
-          PRICED BY AAROHMM
+          {(() => {
+            const brands = [...new Set(lines.map((l) => productBrand(l.category)))];
+            return brands.length === 1
+              ? `PRICED BY ${brands[0].toUpperCase()}`
+              : 'PRICED BY ADDRIKA · AAROHMM';
+          })()}
         </Text>
         {calcBusy ? (
           <ActivityIndicator color={colors.navy} />

@@ -17,6 +17,17 @@ export type PadLine = {
   boxes: number;
   indicativePricePerBox: number;
   imageUrl?: string | null;
+  category?: string | null;
+};
+
+// Per-variant retail brand: dhoop → Aarohmm; agarbatti & bakhoor → Addrika.
+export const productBrand = (category?: string | null): string => {
+  const cat = (category || '').toLowerCase();
+  const direct = ({ agarbatti: 'Addrika', dhoop: 'Aarohmm', bakhoor: 'Addrika' } as Record<string, string>)[cat];
+  if (direct) return direct;
+  if (cat.startsWith('agarbatti') || cat.startsWith('bakhoor')) return 'Addrika';
+  if (cat.startsWith('dhoop')) return 'Aarohmm';
+  return 'Aarohmm';
 };
 
 const KEY = 'aarohmm.orderpad.v1';

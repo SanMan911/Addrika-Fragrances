@@ -32,12 +32,19 @@ def _fmt_amt(a: float) -> str:
 
 def build_preorder_receipt_pdf(order: dict, retailer: dict) -> bytes:
     """Emit a downloadable A4 receipt with the pre-order + legal + signature line."""
+    from config.brand import product_brand
+    item_brands = []
+    for it in order.get("items") or []:
+        b = product_brand(it.get("category"))
+        if b not in item_brands:
+            item_brands.append(b)
+    header_brand = " · ".join(item_brands).upper() if item_brands else "AAROHMM"
     buf = io.BytesIO()
     doc = SimpleDocTemplate(
         buf, pagesize=A4,
         leftMargin=15 * mm, rightMargin=15 * mm,
         topMargin=15 * mm, bottomMargin=15 * mm,
-        title=f"AAROHMM · Pre-Order Receipt · {order.get('order_id')}",
+        title=f"{header_brand} · Pre-Order Receipt · {order.get('order_id')}",
     )
     styles = getSampleStyleSheet()
     h1 = ParagraphStyle("h1", parent=styles["Heading1"], fontSize=18,
@@ -61,7 +68,7 @@ def build_preorder_receipt_pdf(order: dict, retailer: dict) -> bytes:
     # ── Header ──────────────────────────────────────────────────────────
     header = Table(
         [[
-            Paragraph(f"<b>{SELLER_INFO['brand'].upper()}</b><br/>"
+            Paragraph(f"<b>{header_brand}</b><br/>"
                       f"<font size='8' color='#666'>{SELLER_INFO['name']}</font>", h1),
             Paragraph(
                 f"<b>PRE-ORDER RECEIPT</b><br/>"

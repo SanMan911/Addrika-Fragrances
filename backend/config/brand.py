@@ -48,6 +48,23 @@ class Brand:
         return f"Welcome to {self.name} \U0001f64f"
 
 
+# Per-variant retail brand: dhoop → Aarohmm; agarbatti & bakhoor → Addrika.
+PRODUCT_BRANDS = {"agarbatti": "Addrika", "dhoop": "Aarohmm", "bakhoor": "Addrika"}
+
+
+def product_brand(category: str | None) -> str:
+    cat = (category or "").lower()
+    if cat in PRODUCT_BRANDS:
+        return PRODUCT_BRANDS[cat]
+    if cat.startswith("agarbatti"):
+        return "Addrika"
+    if cat.startswith("dhoop"):
+        return "Aarohmm"
+    if cat.startswith("bakhoor"):
+        return "Addrika"
+    return "Aarohmm"
+
+
 BRAND = Brand(
     name=os.environ.get("BRAND_NAME", "AAROHMM"),
     legal_name=os.environ.get("BRAND_LEGAL_NAME", "Centraders (India) Private Limited"),

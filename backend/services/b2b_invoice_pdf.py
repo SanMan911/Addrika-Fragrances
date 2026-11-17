@@ -91,12 +91,22 @@ def build_invoice_pdf(order: dict, retailer: dict) -> bytes:
     buyer_gst = (retailer.get("gst_number") or "").upper()
     intra = _is_intra_state(seller_gst, buyer_gst)
 
+    # Per-variant retail brand on the invoice header: single-variant invoices
+    # carry that variant's brand; mixed carts list each brand once.
+    from config.brand import product_brand
+    item_brands = []
+    for it in order.get("items") or []:
+        b = product_brand(it.get("category"))
+        if b not in item_brands:
+            item_brands.append(b)
+    header_brand = " · ".join(item_brands).upper() if item_brands else SELLER_INFO["brand"].upper()
+
     story: list = []
 
     # ------------------------------------------------------------------
     # Header
     # ------------------------------------------------------------------
-    story.append(Paragraph(f"<b>{SELLER_INFO['brand'].upper()}</b> · TAX INVOICE", h_center))
+    story.append(Paragraph(f"<b>{header_brand}</b> · TAX INVOICE", h_center))
     story.append(Spacer(1, 4))
     seller_block = (
         f"<b>{SELLER_INFO['name']}</b><br/>"

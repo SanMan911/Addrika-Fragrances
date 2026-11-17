@@ -10,7 +10,7 @@ import {
   View,
 } from 'react-native';
 import { fetchProducts, type Product } from '../../lib/data';
-import { usePad } from '../../lib/pad';
+import { usePad, productBrand } from '../../lib/pad';
 import { fetchPricesVisible } from '../../lib/prices';
 import { colors, inr, radius, shadow, space, type } from '../../lib/theme';
 
@@ -56,6 +56,7 @@ function QtyStepper({ product, pricesVisible }: { product: Product; pricesVisibl
         sizeLabel: product.size_label,
         indicativePricePerBox: pricesVisible ? Number(product.b2b_price || 0) : 0,
         imageUrl: product.image_url,
+        category: product.category,
       },
       boxes + delta
     );
@@ -245,7 +246,7 @@ export default function StockScreen() {
                 {item.name}
               </Text>
               <Text style={{ ...type.small, color: colors.textMuted, marginTop: 2 }}>
-                {[item.size_label, item.category].filter(Boolean).join(' · ') || item.sku}
+                {[productBrand(item.category), item.size_label, item.category].filter(Boolean).join(' · ') || item.sku}
               </Text>
               <View style={{ marginTop: space.sm }}>
                 <StockPill pieces={item.stock_pieces} perCarton={item.pieces_per_carton} />

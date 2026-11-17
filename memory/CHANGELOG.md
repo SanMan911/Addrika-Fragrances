@@ -1452,3 +1452,18 @@ Verified: `/app/test_reports/iteration_129.json` — 7/7 backend, 100% frontend,
 - **Code fix applied**: `routers/admin/admin_auth.py` `/login/initiate` previously returned "OTP sent" success even when the email send failed ("continuing for testing"). Now raises **502 "Could not send the verification email…"** and deletes the stale token, so future send failures are visible instead of silent. Happy path re-verified end-to-end (initiate → OTP from Mongo → verify-otp → session).
 - **Deployer agent could not inspect production**: centraders.com is NOT an Emergent deployment (Vercel frontend + Render backend), so production logs/secrets are outside deployer scope. The 502 fix is live in preview; production picks it up on the user's next git push + Render/Vercel redeploy.
 - Regression test: `/app/backend/tests/test_iter129_admin_login_502.py` (note: prod probes consume real Resend sends).
+
+## Iter131 — Per-variant retail brand (Dhoop→Aarohmm, Agarbatti/Bakhoor→Addrika) — 2026-11-17
+Verified: `product_brand()` helper unit-checked in 3 runtimes, B2B invoice + pre-order PDFs rendered and text-extracted via pypdf, `next build` clean, mobile `tsc --noEmit` clean, product-page titles/screenshots confirmed per-variant.
+
+- **Rule**: dhoop variants are branded **Aarohmm**; agarbatti and bakhoor variants revert to **Addrika**. The company/site brand stays **AAROHMM** everywhere (header, footer, emails, wholesale portal, legal pages, SEO shell).
+- **Helpers** (exact + prefix match, so `agarbatti_jar` → Addrika):
+  - `frontend-next/lib/brand.config.js` → exported `productBrand(category)`
+  - `backend/config/brand.py` → `product_brand(category)`
+  - `mobile/lib/pad.ts` → exported `productBrand(category)` + `PadLine.category`
+- **Surfaces**:
+  - Product page metadata + OpenGraph/Twitter/keywords + JSON-LD `brand`/`name` (`app/products/[slug]/page.js`) — verified titles: "Kesar Chandan - Premium Agarbatti by **Addrika**" and "Mystical Meharishi - Premium Bambooless Dhoop by **Aarohmm**".
+  - QuickViewModal category chip now reads "Addrika · agarbatti" style.
+  - B2B tax invoice + pre-order receipt PDF headers: single-variant orders carry that variant's brand; mixed carts render "ADDRIKA · AAROHMM". Verified via pypdf extraction.
+  - Mobile order pad: "PRICED BY …" label is per-variant (single brand when the cart is uniform, "ADDRIKA · AAROHMM" when mixed); catalogue browse line shows the variant brand; `PadLine` persists `category` through setBoxes.
+- **Note**: the invoice/rewards/grievance copy referencing the trade-credit programme and support desk stays AAROHMM (company-level). New APK build NOT regenerated — trigger an EAS build when the mobile app should ship this.
