@@ -76,16 +76,16 @@ export default function Header() {
           {/* Logo */}
           <Link href="/" className="flex items-center cursor-pointer hover:opacity-80 transition-opacity">
             <img 
-              src={BRAND.logo.srcGold}
-              alt={`${BRAND.name} - ${BRAND.tagline}`} 
-              className="h-12 md:h-14 w-auto"
-              style={{ maxWidth: '240px' }}
+              src={BRAND.logo.srcDualHeader}
+              alt={`${BRAND.name} and Addrika - ${BRAND.tagline}`} 
+              className="h-9 md:h-11 w-auto"
+              style={{ maxWidth: '260px' }}
               data-testid="header-logo"
             />
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-6 ml-10">
+          <nav className="hidden md:flex items-center space-x-4 ml-6">
             {navItems.map((item) => (
               item.type === 'route' ? (
                 <Link

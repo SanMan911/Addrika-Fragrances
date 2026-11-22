@@ -1,7 +1,16 @@
 import { Tabs } from 'expo-router';
 import { FontAwesome } from '@expo/vector-icons';
+import { Image } from 'react-native';
 import { colors } from '../../lib/theme';
 import { usePad } from '../../lib/pad';
+
+const DualBrandHeader = () => (
+  <Image
+    source={require('../../assets/dual-logo-header.png')}
+    style={{ width: 190, height: 30, resizeMode: 'contain' }}
+    accessibilityLabel="Aarohmm and Addrika"
+  />
+);
 
 export default function TabsLayout() {
   const { lineCount } = usePad();
@@ -12,6 +21,8 @@ export default function TabsLayout() {
         headerStyle: { backgroundColor: colors.navy },
         headerTintColor: colors.parchment,
         headerTitleStyle: { fontWeight: '700' },
+        headerTitle: DualBrandHeader,
+        headerTitleAlign: 'center',
         tabBarStyle: {
           backgroundColor: colors.navy,
           borderTopColor: colors.navyLine,

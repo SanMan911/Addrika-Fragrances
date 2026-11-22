@@ -55,6 +55,7 @@ const BRAND = {
     srcFull: `${LOGO_DIR}/aarohmm-logo-full.png`,
     srcLockup: `${LOGO_DIR}/aarohmm-logo-lockup.png`,         // emblem over wordmark, no tagline
     srcWordmark: `${LOGO_DIR}/aarohmm-wordmark-gold.png`,     // "AAROHMM®" text only — admin bars, compact headers
+    srcDualHeader: `${LOGO_DIR}/dual-logo-header.png`,        // AAROHMM | ADDRIKA dual-brand header lockup
     srcGoldCropped: `${LOGO_DIR}/aarohmm-emblem-gold.png`,    // favicon / square emblem
     srcEmblem: `${LOGO_DIR}/aarohmm-emblem-gold.png`,
     logoUrlAbs: `https://${DOMAIN}${LOGO_DIR}/aarohmm-emblem-gold.png`, // JSON-LD + og

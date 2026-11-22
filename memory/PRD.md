@@ -7,7 +7,13 @@ CHANGELOG.md; upcoming work lives in ROADMAP.md._
 
 ## Original Problem Statement
 Build a premium B2B + B2C e-commerce platform for **Addrika** natural incense
-(brand of **Centsibl Traders**). Features include a B2B product catalogue,
+(brand of **Centsibl Traders**).
+
+> **Brand architecture (Iter131-132, Nov 2026)**: dual-brand — **AAROHMM** is the
+> company/site brand and the Dhoop retail brand; **Addrika** is the retail brand
+> for Agarbatti & Bakhoor. Both wordmarks appear side-by-side (fading gold
+> hairline separator) in the website header and the mobile app header. Per-variant
+> branding is driven by `productBrand(category)` in all three runtimes. Features include a B2B product catalogue,
 B2B waitlist with AppyFlow GST + Sandbox API KYC, auto-blog pipeline, map
 locator, dynamic B2B PDF generation, category-specific carton math, fragrance
 rewards trade-credit system, Shiprocket distance-based shipping, custom nudge

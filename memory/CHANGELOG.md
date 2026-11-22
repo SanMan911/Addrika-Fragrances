@@ -1467,3 +1467,9 @@ Verified: `product_brand()` helper unit-checked in 3 runtimes, B2B invoice + pre
   - B2B tax invoice + pre-order receipt PDF headers: single-variant orders carry that variant's brand; mixed carts render "ADDRIKA · AAROHMM". Verified via pypdf extraction.
   - Mobile order pad: "PRICED BY …" label is per-variant (single brand when the cart is uniform, "ADDRIKA · AAROHMM" when mixed); catalogue browse line shows the variant brand; `PadLine` persists `category` through setBoxes.
 - **Note**: the invoice/rewards/grievance copy referencing the trade-credit programme and support desk stays AAROHMM (company-level). New APK build NOT regenerated — trigger an EAS build when the mobile app should ship this.
+
+## Iter132 — Dual-brand header logos (AAROHMM | ADDRIKA) + EAS APK v0.7.0 — 2026-11-22
+- **Dual-brand header**: composed `dual-logo-header.png` (web: AAROHMM wordmark | ADDRIKA wordmark) and `dual-logo-header-mobile.png` (mobile: AAROHMM wordmark | Addrika emblem) from existing masters with a fading gold hairline separator; equal billing, side by side. Web header (`components/Header.js`, `BRAND.logo.srcDualHeader`) and mobile tabs header (`app/(tabs)/_layout.tsx → headerTitle`) now show both marks.
+- **Mobile**: asset `assets/dual-logo-header.png`; version bumped to 0.7.0 / versionCode 7; `tsc --noEmit` clean.
+- **EAS Android APK build triggered** (preview profile, build 59f188e5-ae11-4f07-9e76-a8616c6032c9 under sanman911/addrika-mobile) carrying per-variant branding (PRICED BY ADDRIKA/AAROHMM) and the dual-brand header.
+- **APK READY**: v0.7.0 (versionCode 7) — https://expo.dev/artifacts/eas/VpZ_jfmjCB07NY41zlNQ_EtZA4a2_iW2YKEdvmEAlaY.apk (build page: https://expo.dev/accounts/sanman911/projects/addrika-mobile/builds/59f188e5-ae11-4f07-9e76-a8616c6032c9)
