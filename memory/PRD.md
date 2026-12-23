@@ -785,3 +785,22 @@ normal push is rejected as a non-fast-forward.
   EAS secrets) + rebuild redirects it. Supabase is a rebuildable mirror of Mongo,
   so the only data that must be preserved is MongoDB.
 - Verified: APK download URL returns HTTP 200.
+
+### Update 2026-12-23 (Hero fix + company-logo placeholder + 3rd-brand provision)
+- **ROOT-CAUSE FIX**: `frontend-next/lib/brand.config.js` referenced `LOGO_DIR`
+  inside `HOUSE_BRANDS` *before* the `const LOGO_DIR` declaration → temporal-dead-
+  zone ReferenceError at module load, which broke the hero/brand row. `LOGO_DIR`
+  moved above `HOUSE_BRANDS`.
+- **Header top-left** now renders `components/CompanyLogo.js` (parent-company
+  mark) instead of the Aarohmm|Addrika dual lockup. Real artwork is pending, so a
+  neutral gold "C / CENTRADERS — logo pending" placeholder shows. To swap in the
+  real file: drop it in `public/images/logos/` and set `COMPANY_LOGO.src` in
+  `brand.config.js` (one line, nothing else).
+- **3rd-brand provision (no placeholder rendered)**: `BrandFamily.js` maps over
+  `HOUSE_BRANDS` with flex-wrap + gap + hairline separators and fixed-height logo
+  slots, so adding a third entry anywhere in that array (incl. the middle) renders
+  it aligned automatically. No third brand or dummy slot is shown today.
+- Verified: `next build` clean, hero + brand row + header placeholder render
+  (screenshot), brand labels baseline-aligned.
+- **Still pending (user deferred)**: retailer registration E2E (use 15-char GSTIN
+  `07AAAAA0000A1Z5`), tests on hold at user's request.

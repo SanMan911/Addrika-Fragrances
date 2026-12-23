@@ -6,7 +6,7 @@ import subprocess
 import pytest
 import requests
 
-BASE_URL = "https://aarohmm-dual--8apibg80.preview.emergentagent.com"
+BASE_URL = "https://aarohmm-preview--3lakum3b.preview.emergentagent.com"
 RETAILER_GSTIN = "07AAAAA0000A1Z5"
 RETAILER_PASSWORD = "Test@12345"
 ADMIN_EMAIL = "contact.us@centraders.com"

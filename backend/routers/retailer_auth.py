@@ -1527,7 +1527,7 @@ async def retailer_register(
         panel_link = (
             _os.environ.get(
                 "FRONTEND_PUBLIC_URL",
-                "https://aarohmm-dual--8apibg80.preview.emergentagent.com",
+                "https://aarohmm-preview--3lakum3b.preview.emergentagent.com",
             ).rstrip("/")
             + "/admin/retailer-requests"
         )

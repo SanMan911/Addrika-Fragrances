@@ -31,8 +31,12 @@ const productBrand = (category) => {
   return 'Aarohmm';
 };
 
+const LOGO_DIR = '/images/logos';
+
 // House-of-brands hero row (Aarohmm | Addrika). When a third brand joins, add
 // its entry here and BrandFamily (hero + footer) renders it automatically.
+// Order in this array = order on screen, so a third brand placed between the
+// two entries below will render in the middle of the hero row.
 const HOUSE_BRANDS = [
   {
     key: 'aarohmm',
@@ -53,7 +57,12 @@ const INSTAGRAM_HANDLE = '@aarohmm.fragrances';
 const INSTAGRAM_SLUG = 'aarohmm.fragrances';
 const TWITTER_CREATOR = '@aarohmm_incense';
 
-const LOGO_DIR = '/images/logos';
+// Parent-company mark used top-left in the site header. Drop the real file into
+// public/images/logos/ and set `src` to its path — nothing else needs touching.
+const COMPANY_LOGO = {
+  src: null,
+  alt: `${LEGAL_NAME} logo`,
+};
 
 const BRAND = {
   // ---- Identity ----
@@ -61,6 +70,7 @@ const BRAND = {
   nameUpper: NAME.toUpperCase(),
   nameTitle: NAME.charAt(0) + NAME.slice(1).toLowerCase(), // "Aarohmm" for prose
   legalName: LEGAL_NAME,
+  companyLogo: COMPANY_LOGO,
   tagline: TAGLINE,
   domain: DOMAIN,
 

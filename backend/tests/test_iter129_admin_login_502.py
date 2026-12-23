@@ -11,7 +11,7 @@ import pytest
 import requests
 from pymongo import MongoClient
 
-PREVIEW = "https://aarohmm-dual--8apibg80.preview.emergentagent.com"
+PREVIEW = "https://aarohmm-preview--3lakum3b.preview.emergentagent.com"
 PROD = "https://www.centraders.com"
 ADMIN_EMAIL = "contact.us@centraders.com"
 ADMIN_PIN = "050499"

@@ -10,6 +10,7 @@ import { useAuth } from '../context/AuthContext';
 import { useWishlist } from '../context/WishlistContext';
 import { useTheme } from '../context/ThemeContext';
 import BRAND from '../lib/brand.config';
+import CompanyLogo from './CompanyLogo';
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -75,13 +76,7 @@ export default function Header() {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <Link href="/" className="flex items-center cursor-pointer hover:opacity-80 transition-opacity">
-            <img 
-              src={BRAND.logo.srcDualHeader}
-              alt={`${BRAND.name} and Addrika - ${BRAND.tagline}`} 
-              className="h-9 md:h-11 w-auto"
-              style={{ maxWidth: '260px' }}
-              data-testid="header-logo"
-            />
+            <CompanyLogo />
           </Link>
 
           {/* Desktop Navigation */}
