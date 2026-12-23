@@ -82,10 +82,21 @@ def build_rewards_statement_pdf(retailer: dict, ledger: list[dict]) -> bytes:
 
     story = []
 
-    # ── Header ─────────────────────────────────────────────────────────
+    # ── Header — dual-brand lockup (AAROHMM | ADDRIKA) ─────────────────
+    from reportlab.lib.utils import ImageReader
+    from reportlab.platypus import Image as RLImage
+    from services.brand_assets import dual_logo_bytes
+
+    brand_cell = Paragraph(f"<b>{SELLER_INFO['brand'].upper()}</b>", h1)
+    logo_bytes = dual_logo_bytes()
+    if logo_bytes:
+        reader = ImageReader(io.BytesIO(logo_bytes))
+        iw, ih = reader.getSize()
+        lw = 50 * mm
+        brand_cell = RLImage(io.BytesIO(logo_bytes), width=lw, height=lw * ih / iw)
     header_data = [
         [
-            Paragraph(f"<b>{SELLER_INFO['brand'].upper()}</b>", h1),
+            brand_cell,
             Paragraph(
                 f"<b>Fragrance Rewards Statement</b><br/>"
                 f"<font size='8' color='#666'>Generated {datetime.now(timezone.utc).strftime('%d %b %Y · %H:%M UTC')}</font>",

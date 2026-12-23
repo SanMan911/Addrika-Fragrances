@@ -65,11 +65,34 @@ def build_preorder_receipt_pdf(order: dict, retailer: dict) -> bytes:
 
     story = []
 
-    # ── Header ──────────────────────────────────────────────────────────
+    # ── Header — dual-brand lockup (AAROHMM | ADDRIKA) ─────────────────
+    from reportlab.lib.utils import ImageReader
+    from reportlab.platypus import Image as RLImage
+    from services.brand_assets import dual_logo_bytes
+
+    brand_cell = Paragraph(
+        f"<b>{header_brand}</b><br/>"
+        f"<font size='8' color='#666'>{SELLER_INFO['name']}</font>",
+        h1,
+    )
+    logo_bytes = dual_logo_bytes()
+    if logo_bytes:
+        reader = ImageReader(io.BytesIO(logo_bytes))
+        iw, ih = reader.getSize()
+        lw = 50 * mm
+        img = RLImage(io.BytesIO(logo_bytes), width=lw, height=lw * ih / iw)
+        brand_cell = Table(
+            [[img], [Paragraph(f"<font size='8' color='#666'>{SELLER_INFO['name']}</font>", body)]],
+            colWidths=[60 * mm],
+        )
+        brand_cell.setStyle(TableStyle([
+            ("LEFTPADDING", (0, 0), (-1, -1), 0),
+            ("TOPPADDING", (0, 0), (-1, -1), 0),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
+        ]))
     header = Table(
         [[
-            Paragraph(f"<b>{header_brand}</b><br/>"
-                      f"<font size='8' color='#666'>{SELLER_INFO['name']}</font>", h1),
+            brand_cell,
             Paragraph(
                 f"<b>PRE-ORDER RECEIPT</b><br/>"
                 f"<font size='9' color='#666'>Order # <b>{order.get('order_id')}</b></font><br/>"

@@ -2,7 +2,7 @@
 
 ## API Base URL
 ```
-https://aarohmm-pad--1ksu8b2n.preview.emergentagent.com/api
+https://aarohmm-dual--8apibg80.preview.emergentagent.com/api
 ```
 (Replace with your production domain when deployed)
 

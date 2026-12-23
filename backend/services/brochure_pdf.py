@@ -318,9 +318,19 @@ def _draw_front_cover(c: canvas.Canvas, x: float):
         ring_color=GOLD, letter_color=GOLD, fill_color=None,
     )
 
-    # Brand
-    _draw_centered_text(c, BRAND_NAME.upper(), cx, PAGE_H - 70 * MM,
-                        "NotoSans-Bold", 46, WHITE)
+    # Brand — dual-brand lockup (AAROHMM | ADDRIKA)
+    from services.brand_assets import dual_logo_bytes
+    _logo_bytes = dual_logo_bytes()
+    if _logo_bytes:
+        _logo = ImageReader(io.BytesIO(_logo_bytes))
+        _lw = 62 * MM
+        _iw, _ih = _logo.getSize()
+        _lh = _lw * _ih / _iw
+        c.drawImage(_logo, cx - _lw / 2, PAGE_H - 68 * MM - _lh, width=_lw, height=_lh,
+                    preserveAspectRatio=True, mask="auto")
+    else:
+        _draw_centered_text(c, BRAND_NAME.upper(), cx, PAGE_H - 70 * MM,
+                            "NotoSans-Bold", 46, WHITE)
     _draw_ornate_divider(c, cx, PAGE_H - 80 * MM, width=90)
     _draw_centered_text(c, TAGLINE, cx, PAGE_H - 92 * MM,
                         "NotoSans-Italic", 12, CREAM)

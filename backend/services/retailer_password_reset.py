@@ -51,7 +51,7 @@ def password_problems(password: str) -> list[str]:
 def portal_url() -> str:
     return os.environ.get(
         "FRONTEND_PUBLIC_URL",
-        "https://aarohmm-pad--1ksu8b2n.preview.emergentagent.com",
+        "https://aarohmm-dual--8apibg80.preview.emergentagent.com",
     ).rstrip("/")
 
 

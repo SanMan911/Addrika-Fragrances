@@ -40,9 +40,9 @@ export default function Footer() {
           {/* Brand Column */}
           <div>
             <img 
-              src={BRAND.logo.src} 
-              alt={`${BRAND.name}`} 
-              className="h-14 w-auto mb-4"
+              src={BRAND.logo.srcDualHeader} 
+              alt={`${BRAND.name} and Addrika`} 
+              className="h-12 w-auto mb-4"
               style={{ filter: 'brightness(0) invert(1)' }}
               data-testid="footer-logo"
             />

@@ -30,6 +30,23 @@ const productBrand = (category) => {
   if (cat.startsWith('dhoop')) return 'Aarohmm';
   return 'Aarohmm';
 };
+
+// House-of-brands hero row (Aarohmm | Addrika). When a third brand joins, add
+// its entry here and BrandFamily (hero + footer) renders it automatically.
+const HOUSE_BRANDS = [
+  {
+    key: 'aarohmm',
+    name: 'Aarohmm',
+    tagline: 'Where Fragrance Becomes Atmosphere…',
+    logo: `${LOGO_DIR}/aarohmm-emblem-gold.png`,
+  },
+  {
+    key: 'addrika',
+    name: 'Addrika',
+    tagline: 'Elegance in Every Scent',
+    logo: `${LOGO_DIR}/addrika-logo-gold.png`,
+  },
+];
 const TAGLINE = 'Where Fragrance Becomes Atmosphere…';
 const DOMAIN = 'centraders.com';
 const INSTAGRAM_HANDLE = '@aarohmm.fragrances';
@@ -139,3 +156,5 @@ module.exports = BRAND;
 module.exports.default = BRAND;
 module.exports.BRAND = BRAND;
 module.exports.productBrand = productBrand;
+module.exports.HOUSE_BRANDS = HOUSE_BRANDS;
+BRAND.houseBrands = HOUSE_BRANDS;

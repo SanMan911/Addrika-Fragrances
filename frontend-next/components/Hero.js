@@ -3,6 +3,7 @@
 import { Sparkles, Heart, Award } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import HeroSmoke from './HeroSmoke';
+import BrandFamily from './BrandFamily';
 import BRAND from '../lib/brand.config';
 
 export default function Hero({ onBuyClick }) {
@@ -78,6 +79,11 @@ export default function Hero({ onBuyClick }) {
               width: 'auto'
             }}
           />
+        </div>
+
+        {/* House of brands */}
+        <div className="mb-8 sm:mb-12 animate-fade-in-up delay-100">
+          <BrandFamily />
         </div>
 
         {/* Tagline */}

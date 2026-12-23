@@ -11,7 +11,7 @@ from datetime import datetime
 import sys
 
 # Backend URL from frontend .env
-BACKEND_URL = "https://aarohmm-pad--1ksu8b2n.preview.emergentagent.com/api"
+BACKEND_URL = "https://aarohmm-dual--8apibg80.preview.emergentagent.com/api"
 
 class Colors:
     GREEN = '\033[92m'

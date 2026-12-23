@@ -257,7 +257,7 @@ export default function RetailerRegisterPage() {
       });
       toast.success(`Code sent to ${data.target_hint}`);
     } catch (err) {
-      toast.error(err.message || 'Could not send the verification code');
+      toast.error(typeof err.message === 'string' ? err.message : 'Could not send the verification code');
     } finally {
       setBusy(false);
     }
@@ -285,7 +285,7 @@ export default function RetailerRegisterPage() {
       }
       toast.success('Email verified ✓');
     } catch (err) {
-      toast.error(err.message || 'Verification failed');
+      toast.error(typeof err.message === 'string' ? err.message : 'Verification failed');
     } finally {
       setBusy(false);
     }

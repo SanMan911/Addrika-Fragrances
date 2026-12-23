@@ -9,7 +9,7 @@ import os
 import pytest
 import requests
 
-BASE_URL = os.environ.get("REACT_APP_BACKEND_URL", "https://aarohmm-pad--1ksu8b2n.preview.emergentagent.com").rstrip("/")
+BASE_URL = os.environ.get("REACT_APP_BACKEND_URL", "https://aarohmm-dual--8apibg80.preview.emergentagent.com").rstrip("/")
 
 
 # ---------- Impact / trees ----------
