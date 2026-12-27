@@ -81,7 +81,7 @@ export default function OurQualityPage() {
       description: "Our proprietary charcoal-free formula sets us apart. No charcoal means 60%+ less smoke, cleaner air, and purer fragrance experience.",
       details: [
         "Charcoal-free burning agent",
-        "Bambooless design",
+        "Stick-free design",
         "60%+ less smoke than traditional agarbatti",
         "No harmful combustion byproducts"
       ]
@@ -147,7 +147,7 @@ export default function OurQualityPage() {
     },
     {
       title: "No Bamboo Core",
-      description: "Bambooless design for pure fragrance without wood smoke"
+      description: "Stick-free design for pure fragrance without wood smoke"
     },
     {
       title: "Cruelty-Free",

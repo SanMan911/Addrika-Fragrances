@@ -126,7 +126,7 @@ export default function WhyChooseAarohmmPage() {
     },
     { 
       feature: "Bamboo Core", 
-      brand: "Bambooless design", 
+      brand: "Stick-free design", 
       brandGood: true,
       others: "Most have bamboo core"
     },

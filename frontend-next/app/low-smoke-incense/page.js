@@ -38,7 +38,7 @@ function FAQSchema() {
   const faqs = [
     {
       question: `What makes ${BRAND.name}'s incense low smoke?`,
-      answer: `${BRAND.name}'s low smoke formula uses a charcoal-free design. Our agarbattis use traditional bamboo sticks with a charcoal-free coating, while our dhoop products are completely bambooless. This proprietary blend produces over 60% less smoke than traditional charcoal-based agarbatti while maintaining rich, long-lasting fragrance.`
+      answer: `${BRAND.name}'s low smoke formula uses a charcoal-free design. Our agarbattis use traditional bamboo sticks with a charcoal-free coating, while our dhoop sticks have no bamboo core at all. This proprietary blend produces over 60% less smoke than traditional charcoal-based agarbatti while maintaining rich, long-lasting fragrance.`
     },
     {
       question: `Is ${BRAND.name} incense safe for small apartments?`,
@@ -49,8 +49,8 @@ function FAQSchema() {
       answer: `${BRAND.name}'s charcoal-free formula is gentler on the respiratory system compared to traditional agarbatti. The low smoke emission and ethically sourced ingredients reduce airborne irritants, making it a better choice for health-conscious users. However, those with severe respiratory conditions should consult their doctor.`
     },
     {
-      question: `Are all ${BRAND.name} products bambooless?`,
-      answer: "No, only our Dhoop range is bambooless. Our Agarbatti (incense sticks) use traditional bamboo sticks with a charcoal-free coating. Both product lines are charcoal-free and produce over 60% less smoke than traditional alternatives."
+      question: `Do your dhoop sticks have a bamboo core?`,
+      answer: "No. Our dhoop sticks have no bamboo core at all, while our agarbatti use a traditional bamboo stick with a charcoal-free coating. Both are charcoal-free and produce over 60% less smoke."
     }
   ];
 
@@ -280,7 +280,7 @@ export default async function LowSmokeIncensePage() {
               </ul>
               <div className="mt-6 p-4 bg-green-50 rounded-lg border border-green-200">
                 <p className="text-green-800 text-sm">
-                  <strong>Product Types:</strong> Agarbattis use bamboo sticks with charcoal-free coating. Dhoop products are completely bambooless.
+                  <strong>Product Types:</strong> Agarbattis use bamboo sticks with a charcoal-free coating. Dhoop sticks have no bamboo core at all.
                 </p>
               </div>
             </div>
@@ -388,15 +388,15 @@ export default async function LowSmokeIncensePage() {
             <div className="space-y-4">
               <div className="bg-white rounded-lg p-6">
                 <h3 className="font-semibold text-[#2B3A4A] mb-2">{`What makes ${BRAND.name}&apos;s incense low smoke?`}</h3>
-                <p className="text-gray-600">{`${BRAND.name}&apos;s low smoke formula uses a charcoal-free design. Our agarbattis use bamboo sticks with charcoal-free coating, while dhoop products are completely bambooless. This produces over 60% less smoke than traditional charcoal-based agarbatti.`}</p>
+                <p className="text-gray-600">{`${BRAND.name}&apos;s low smoke formula uses a charcoal-free design. Our agarbattis use bamboo sticks with a charcoal-free coating, while our dhoop sticks have no bamboo core at all. This produces over 60% less smoke than traditional charcoal-based agarbatti.`}</p>
               </div>
               <div className="bg-white rounded-lg p-6">
                 <h3 className="font-semibold text-[#2B3A4A] mb-2">{`Is ${BRAND.name} incense safe for small apartments?`}</h3>
                 <p className="text-gray-600">{`Yes! ${BRAND.name}&apos;s charcoal-free incense is specifically designed for indoor use in small spaces. The minimal smoke output and absence of harmful charcoal particles make it ideal for apartments, meditation rooms, and enclosed spaces.`}</p>
               </div>
               <div className="bg-white rounded-lg p-6">
-                <h3 className="font-semibold text-[#2B3A4A] mb-2">{`Are all ${BRAND.name} products bambooless?`}</h3>
-                <p className="text-gray-600">No, only our Dhoop range is bambooless. Our Agarbatti products use traditional bamboo sticks with a charcoal-free coating. Both product lines produce over 60% less smoke than traditional alternatives.</p>
+                <h3 className="font-semibold text-[#2B3A4A] mb-2">{`Do your dhoop sticks have a bamboo core?`}</h3>
+                <p className="text-gray-600">No. Our dhoop sticks have no bamboo core at all, while our agarbatti use a traditional bamboo stick with a charcoal-free coating. Both produce over 60% less smoke.</p>
               </div>
             </div>
             <div className="text-center mt-8">

@@ -44,19 +44,21 @@ const HOUSE_BRANDS = [
     tagline: 'Where Fragrance Becomes Atmosphere…',
     logo: `${LOGO_DIR}/aarohmm-emblem-gold.png`,
     wordmark: `${LOGO_DIR}/aarohmm-wordmark-gold.png`,
-    range: 'Bambooless dhoop',
+    range: 'Dhoop sticks',
+    categories: ['dhoop'],
     storyShort:
-      'Dense, resin-rich dhoop cones that fill a whole room — no bamboo stick, no charcoal, no sharp edge to the smoke.',
+      'Dense, resin-rich dhoop sticks that fill a whole room — no bamboo core, no charcoal, no sharp edge to the smoke.',
     storyLong:
-      'Aarohmm is our slow-burn house. Each bambooless cone is hand-rolled around natural resins and botanical powders, so what you smell is the material itself — never a burning stick. The result is a deep, rounded fragrance that settles into a space and stays for hours: made for meditation rooms, evening puja and long quiet mornings.',
+      'Aarohmm is our slow-burn house. Each dhoop stick is hand-rolled from natural resins and botanical powders, so what you smell is the material itself — never a burning bamboo core. The result is a deep, rounded fragrance that settles into a space and stays for hours: made for meditation rooms, evening puja and long quiet mornings. Every dhoop jar ships with a complimentary dhoop stand and a small matchbox, so you can light the first stick the moment it arrives.',
   },
   {
     key: 'addrika',
     name: 'Addrika',
     tagline: 'Elegance in Every Scent',
-    logo: `${LOGO_DIR}/addrika-logo-gold.png`,
+    logo: 'https://customer-assets-jai6qajn.emergentagent.net/job_aarohmm-preview--3lakum3b/artifacts/9683f623aa5baf42_Addrika%20only%20A%20Logo.webp',
     wordmark: `${LOGO_DIR}/addrika-brand-name-gold-transparent.png`,
     range: 'Agarbatti & bakhoor',
+    categories: ['agarbatti', 'bakhoor'],
     storyShort:
       'Charcoal-free agarbatti and Arabian bakhoor — bright, perfumed openings with over 60% less smoke.',
     storyLong:
@@ -122,7 +124,7 @@ const BRAND = {
       'premium incense', 'luxury incense sticks', 'incense sticks for meditation',
       'agarbatti', 'charcoal-free incense', 'low smoke agarbatti',
       'kesar chandan incense', 'regal rose incense', 'oriental oudh',
-      'bakhoor', 'arabian bakhoor', 'bambooless dhoop',
+      'bakhoor', 'arabian bakhoor', 'dhoop sticks',
       'meditation incense', 'yoga incense', 'puja agarbatti',
       'luxury home fragrance india', 'ethical incense', 'premium agarbatti online',
       'buy incense online india', 'natural incense sticks',
@@ -153,7 +155,7 @@ const BRAND = {
 
   productVariants: [
     { key: 'agarbatti', label: 'Agarbatti (incense sticks)' },
-    { key: 'dhoop', label: 'Dhoop (bambooless cones)' },
+    { key: 'dhoop', label: 'Dhoop (sticks)' },
     { key: 'bakhoor', label: 'Bakhoor (loose resin)' },
   ],
 

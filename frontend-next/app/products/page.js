@@ -5,11 +5,11 @@ import BRAND from '../../lib/brand.config';
 
 export const metadata = {
   title: `All Fragrances — Agarbatti, Dhoop & Bakhoor`,
-  description: `Browse every ${BRAND.name} fragrance: charcoal-free agarbatti, bambooless dhoop and Arabian bakhoor. Ethically sourced, 60%+ less smoke. Ships across India.`,
+  description: `Browse every ${BRAND.name} fragrance: charcoal-free agarbatti, dhoop sticks and Arabian bakhoor. Ethically sourced, 60%+ less smoke. Ships across India.`,
   alternates: { canonical: `https://${BRAND.domain}/products` },
   openGraph: {
     title: `All ${BRAND.name} Fragrances`,
-    description: 'Charcoal-free agarbatti, bambooless dhoop and Arabian bakhoor — the complete collection.',
+    description: 'Charcoal-free agarbatti, dhoop sticks and Arabian bakhoor — the complete collection.',
     url: `https://${BRAND.domain}/products`,
   },
 };
@@ -38,7 +38,7 @@ export default async function ProductsPage() {
           All Fragrances
         </h1>
         <p className="text-base md:text-lg mt-3 max-w-2xl mx-auto" style={{ color: 'rgba(232,230,227,0.7)' }}>
-          Charcoal-free agarbatti, bambooless dhoop and Arabian bakhoor — pick a size, add to cart, and we ship across India.
+          Charcoal-free agarbatti, dhoop sticks and Arabian bakhoor — pick a size, add to cart, and we ship across India.
         </p>
       </div>
       <FragranceGridServer initialProducts={products} />

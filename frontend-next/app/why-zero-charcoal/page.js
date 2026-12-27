@@ -4,9 +4,9 @@ import BRAND from '../../lib/brand.config';
 
 export const metadata = {
   title: `Why Zero Charcoal Incense? | Benefits of Charcoal-Free Agarbatti`,
-  description: `Learn why ${BRAND.name}\'s zero charcoal incense is better than traditional agarbatti. Discover the health benefits, environmental advantages, and superior fragrance of charcoal-free, bambooless incense sticks.`,
+  description: `Learn why ${BRAND.name}\'s zero charcoal incense is better than traditional agarbatti. Discover the health benefits, environmental advantages, and superior fragrance of charcoal-free, charcoal-free incense sticks.`,
   keywords: [
-    'zero charcoal incense benefits', 'charcoal-free agarbatti advantages', 'why bambooless incense',
+    'zero charcoal incense benefits', 'charcoal-free agarbatti advantages', 'why charcoal-free incense',
     'low smoke incense health benefits', 'natural incense vs charcoal', 'eco-friendly agarbatti',
     'incense for respiratory health', 'clean burning incense'
   ],
@@ -197,7 +197,7 @@ export default function WhyZeroCharcoalPage() {
                 <div className="flex gap-4">
                   <div className="w-8 h-8 rounded-full bg-[#D4AF37] text-white flex items-center justify-center flex-shrink-0 font-bold">2</div>
                   <div>
-                    <h3 className="font-semibold text-[#2B3A4A]">Bambooless Design</h3>
+                    <h3 className="font-semibold text-[#2B3A4A]">Stick-Free Design</h3>
                     <p className="text-gray-600">No bamboo core means no wood smoke - just pure fragrance release</p>
                   </div>
                 </div>

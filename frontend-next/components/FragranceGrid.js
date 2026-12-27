@@ -115,7 +115,7 @@ function ProductCard({ product, onWishlistToggle, isWishlisted, wishlistLoading,
             backdropFilter: 'blur(8px)'
           }}
         >
-          {isComingSoon ? 'Coming Soon' : product.category === 'dhoop' ? 'Bambooless Dhoop' : product.category === 'bakhoor' ? 'Bakhoor' : 'Zero Charcoal'}
+          {isComingSoon ? 'Coming Soon' : product.category === 'dhoop' ? 'Dhoop Sticks' : product.category === 'bakhoor' ? 'Bakhoor' : 'Zero Charcoal'}
         </div>
         
         {/* Wishlist Button */}
@@ -422,7 +422,7 @@ export default function FragranceGrid() {
             Premium Incense Collection
           </h2>
           <p className="text-lg sm:text-xl max-w-3xl mx-auto mb-10 text-[#666] dark:text-gray-300">
-            Premium zero-charcoal agarbattis and bambooless dhoop, each offering 30-50 minutes of pure, 
+            Premium zero-charcoal agarbattis and dhoop sticks, each offering 30-50 minutes of pure, 
             low-smoke aromatherapy — supporting artisan communities across India
           </p>
         </div>
@@ -478,7 +478,7 @@ export default function FragranceGrid() {
         {!loading && !error && fragrances.length > 0 && (
           <div className="text-center mt-16">
             <p className="text-sm text-[#999] dark:text-gray-500">
-              All agarbattis are charcoal-free, dhoop is bambooless, producing over 60% less smoke while supporting local artisan communities
+              All agarbattis are charcoal-free, dhoop sticks have no bamboo core, producing over 60% less smoke while supporting local artisan communities
             </p>
           </div>
         )}

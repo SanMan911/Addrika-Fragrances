@@ -89,15 +89,15 @@ _DEFAULT_PRODUCTS = [
         "rating": 4.1, "reviews": 87,
     },
     {
-        "id": "mystical-meharishi", "name": "Mystical Meharishi", "tagline": "Bambooless Premium Dhoop",
-        "type": "dhoop", "category": "dhoop", "bambooless": True, "comingSoon": False, "isActive": True,
-        "description": "Experience the calming essence of Mystical Meharishi\u2014a bambooless premium dhoop with a uniquely light and soothing fragrance that gently fills your space. This artisanal blend creates a serene atmosphere perfect for meditation, relaxation, or unwinding after a long day. Each jar contains 100g of handcrafted dhoop sticks with an extra 25% FREE, plus a complimentary ceramic stand and safety matchbox (20 matches).",
+        "id": "mystical-meharishi", "name": "Mystical Meharishi", "tagline": "Premium Dhoop Sticks",
+        "type": "dhoop", "category": "dhoop", "comingSoon": False, "isActive": True,
+        "description": "Experience the calming essence of Mystical Meharishi\u2014premium dhoop sticks with a uniquely light and soothing fragrance that gently fills your space. This artisanal blend creates a serene atmosphere perfect for meditation, relaxation, or unwinding after a long day. Each jar contains 100g of handcrafted dhoop sticks with an extra 25% FREE, plus a complimentary dhoop stand and a small safety matchbox (20 matches).",
         "notes": ["Light & Soothing", "Calming Essence", "Artisanal Blend"],
         "image": "https://customer-assets.emergentagent.com/job_b8dea517-acc0-4dd1-9653-6404f629d64f/artifacts/4g68akgd_1000343235.jpg",
         "burnTime": "25+ minutes (standard room temperature)",
         "sizes": [
             {"size": "125g", "sizeLabel": "100g + 25% Extra FREE", "mrp": 149, "price": 149, "weight": 175,
-             "includes": ["Ceramic Stand", "Safety Matchbox (20 matches)"],
+             "includes": ["Dhoop Stand", "Small Safety Matchbox (20 matches)"],
              "images": ["https://customer-assets.emergentagent.com/job_b8dea517-acc0-4dd1-9653-6404f629d64f/artifacts/4g68akgd_1000343235.jpg"]}
         ],
         "rating": 4.3, "reviews": 42,
@@ -151,9 +151,9 @@ _DEFAULT_PRODUCTS = [
         ],
     },
     {
-        "id": "bilvapatra-fragrance", "name": "Belpatra", "tagline": "Sacred Bael Leaf Essence",
-        "type": "agarbatti", "category": "agarbatti", "comingSoon": True, "isActive": True,
-        "description": "Experience the divine fragrance of Belpatra\u2014a sacred blend inspired by the revered bael leaf, offered in traditional worship to Lord Shiva. This premium agarbatti captures the essence of spiritual devotion with earthy, herbal notes blended with subtle floral undertones. Each stick creates a purifying atmosphere that elevates your daily rituals and meditation practices.",
+        "id": "bilvapatra-fragrance", "name": "Blissful Belpatra", "tagline": "Sacred Bael Leaf Dhoop Sticks",
+        "type": "dhoop", "category": "dhoop", "comingSoon": False, "isNew": True, "isActive": True,
+        "description": "Experience the divine fragrance of Blissful Belpatra\u2014sacred dhoop sticks inspired by the revered bael leaf, offered in traditional worship to Lord Shiva. Earthy, herbal notes blend with subtle floral undertones to create a purifying atmosphere for daily rituals and meditation. Like every Aarohmm dhoop jar, it ships with a complimentary dhoop stand and a small matchbox.",
         "notes": ["Bael Leaf", "Sacred Herbs", "Subtle Florals"],
         "image": "https://customer-assets-agu9un31.emergentagent.net/job_55496025-cc94-4754-a9e1-bef6e996857a/artifacts/wdwvr3ar_ChatGPT%20Image%20Sep%2021%2C%202026%2C%2003_54_18%20PM.png",
         "burnTime": "40+ minutes",
@@ -177,6 +177,36 @@ _DEFAULT_PRODUCTS = [
                 "https://images.unsplash.com/photo-1613750255797-7d4f877615df?w=800&q=80"
             ]}
         ],
+        "rating": 0, "reviews": 0,
+    },
+    {
+        "id": "classic-chandan-dhoop", "name": "Classic Chandan", "tagline": "Dhoop Sticks — Coming Soon",
+        "type": "dhoop", "category": "dhoop", "comingSoon": True, "isActive": True,
+        "description": "Classic Chandan dhoop sticks are on their way. Pure sandalwood warmth, hand-rolled with no bamboo core \u2014 and like every Aarohmm dhoop jar, it will ship with a complimentary dhoop stand and a small matchbox.",
+        "notes": [],
+        "image": "",
+        "burnTime": "",
+        "sizes": [],
+        "rating": 0, "reviews": 0,
+    },
+    {
+        "id": "kesar-kasturi-dhoop", "name": "Kesar Kasturi", "tagline": "Dhoop Sticks — Coming Soon",
+        "type": "dhoop", "category": "dhoop", "comingSoon": True, "isActive": True,
+        "description": "Kesar Kasturi dhoop sticks are on their way. Saffron and musk layered into a slow, rounded burn \u2014 and like every Aarohmm dhoop jar, it will ship with a complimentary dhoop stand and a small matchbox.",
+        "notes": [],
+        "image": "",
+        "burnTime": "",
+        "sizes": [],
+        "rating": 0, "reviews": 0,
+    },
+    {
+        "id": "flora-fragrance-dhoop", "name": "Flora Fragrance", "tagline": "Dhoop Sticks — Coming Soon",
+        "type": "dhoop", "category": "dhoop", "comingSoon": True, "isActive": True,
+        "description": "Flora Fragrance dhoop sticks are on their way. A soft garden bouquet for daily puja \u2014 and like every Aarohmm dhoop jar, it will ship with a complimentary dhoop stand and a small matchbox.",
+        "notes": [],
+        "image": "",
+        "burnTime": "",
+        "sizes": [],
         "rating": 0, "reviews": 0,
     }
 ]
@@ -241,6 +271,33 @@ async def _migrate_products():
     # Migration: Make both Bakhoor variants available (remove comingSoon)
     launch_migrations = [
         {
+            # Belpatra is launched and flagged New (renamed "Blissful Belpatra")
+            "filter": {"id": "bilvapatra-fragrance", "$or": [{"comingSoon": True}, {"name": {"$ne": "Blissful Belpatra"}}, {"category": {"$ne": "dhoop"}}]},
+            "update": {"$set": {
+                "comingSoon": False,
+                "isNew": True,
+                "name": "Blissful Belpatra",
+                "type": "dhoop",
+                "category": "dhoop",
+                "tagline": _DEFAULT_PRODUCTS[7]["tagline"],
+                "description": _DEFAULT_PRODUCTS[7]["description"],
+                "updated_at": datetime.now(timezone.utc).isoformat(),
+            }},
+        },
+        {
+            # Dhoop wording: no "bambooless" anywhere, stand + matchbox included
+            "filter": {"id": "mystical-meharishi", "tagline": {"$ne": _DEFAULT_PRODUCTS[4]["tagline"]}},
+            "update": {
+                "$set": {
+                    "tagline": _DEFAULT_PRODUCTS[4]["tagline"],
+                    "description": _DEFAULT_PRODUCTS[4]["description"],
+                    "sizes": _DEFAULT_PRODUCTS[4]["sizes"],
+                    "updated_at": datetime.now(timezone.utc).isoformat(),
+                },
+                "$unset": {"bambooless": ""},
+            },
+        },
+        {
             "filter": {"id": "grated-omani-bakhoor", "comingSoon": True},
             "update": {"$set": {"comingSoon": False, "updated_at": datetime.now(timezone.utc).isoformat()}},
         },
@@ -259,6 +316,9 @@ async def _migrate_products():
     new_products = [
         {"id": "bilvapatra-fragrance", "data": _DEFAULT_PRODUCTS[7]},
         {"id": "royal-kewda", "data": _DEFAULT_PRODUCTS[8]},
+        {"id": "classic-chandan-dhoop", "data": _DEFAULT_PRODUCTS[9]},
+        {"id": "kesar-kasturi-dhoop", "data": _DEFAULT_PRODUCTS[10]},
+        {"id": "flora-fragrance-dhoop", "data": _DEFAULT_PRODUCTS[11]},
     ]
     for np in new_products:
         exists = await db.products.find_one({"id": np["id"]})
@@ -304,22 +364,22 @@ async def _migrate_products():
         # still runs on re-boot even if the b2c doc is already renamed.
         b2c_doc = await db.products.find_one({"id": "bilvapatra-fragrance"}, {"_id": 0})
         if b2c_doc:
-            if b2c_doc.get("name") != "Belpatra":
+            if b2c_doc.get("name") != "Blissful Belpatra":
                 await db.products.update_one(
                     {"id": "bilvapatra-fragrance"},
                     {"$set": {
-                        "name": "Belpatra",
+                        "name": "Blissful Belpatra",
                         "description": _DEFAULT_PRODUCTS[7]["description"],
                         "updated_at": datetime.now(timezone.utc).isoformat(),
                     }},
                 )
-                b2c_doc["name"] = "Belpatra"
+                b2c_doc["name"] = "Blissful Belpatra"
                 b2c_doc["description"] = _DEFAULT_PRODUCTS[7]["description"]
 
             # Propagate name to any derived B2B SKUs (auto-mirrored via
             # product_sync.build_b2b_sku, which copies b2c product['name']).
             stale = await db.b2b_products.find_one(
-                {"product_id": "bilvapatra-fragrance", "name": {"$ne": "Belpatra"}},
+                {"product_id": "bilvapatra-fragrance", "name": {"$ne": "Blissful Belpatra"}},
                 {"_id": 0, "id": 1},
             )
             if stale:

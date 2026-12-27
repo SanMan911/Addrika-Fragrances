@@ -49,7 +49,7 @@ export async function generateMetadata({ params }) {
   const lowestPrice = priceValues.length ? Math.min(...priceValues) : null;
   const priceBlurb = lowestPrice ? ` Starting from ₹${lowestPrice}.` : '';
   
-  const categoryLabel = product.category === 'bakhoor' ? 'Arabian Bakhoor' : product.category === 'dhoop' ? 'Bambooless Dhoop' : 'Agarbatti';
+  const categoryLabel = product.category === 'bakhoor' ? 'Arabian Bakhoor' : product.category === 'dhoop' ? 'Dhoop Sticks' : 'Agarbatti';
   const vBrand = productBrand(product.category);
   
   return {
@@ -134,7 +134,7 @@ function ProductStructuredData({ product }) {
       "url": "https://centraders.com"
     },
     "category": product.category === 'dhoop' ? "Home & Garden > Home Fragrance > Incense > Premium Dhoop" : product.category === 'bakhoor' ? "Home & Garden > Home Fragrance > Incense > Premium Bakhoor" : "Home & Garden > Home Fragrance > Incense > Premium Agarbatti",
-    "material": product.category === 'dhoop' ? "Natural herbs, Essential oils, Bambooless" : product.category === 'bakhoor' ? "Aged oud, Natural resins, Essential oils" : "Natural herbs, Essential oils, Bamboo core",
+    "material": product.category === 'dhoop' ? "Natural herbs, Essential oils, No bamboo core" : product.category === 'bakhoor' ? "Aged oud, Natural resins, Essential oils" : "Natural herbs, Essential oils, Bamboo core",
     "countryOfOrigin": "India",
     "additionalProperty": [
       {

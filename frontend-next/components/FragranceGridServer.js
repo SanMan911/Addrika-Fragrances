@@ -7,6 +7,7 @@ import { useWishlist } from '../context/WishlistContext';
 import { usePriceVisibility, isPriceVisible } from '../context/PriceVisibilityContext';
 import QuickViewModal from './QuickViewModal';
 import PartnershipCTAButton from './PartnershipCTAButton';
+import { HOUSE_BRANDS } from '../lib/brand.config';
 
 // Product Card Component - Premium Dark Theme
 function ProductCard({ product, onWishlistToggle, isWishlisted, wishlistLoading, onQuickView, pricesVisible }) {
@@ -63,6 +64,7 @@ function ProductCard({ product, onWishlistToggle, isWishlisted, wishlistLoading,
   }, [allImages.length]);
 
   const handleClick = () => {
+    if (isComingSoon) return;
     router.push(`/products/${product.id}`);
   };
 
@@ -91,12 +93,27 @@ function ProductCard({ product, onWishlistToggle, isWishlisted, wishlistLoading,
           }}
         />
         
-        {/* Product Image */}
-        <img
-          src={allImages[currentImageIndex] || product.image}
-          alt={`${product.name} - Premium Zero Charcoal Incense`}
-          className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
-        />
+        {/* Product Image — coming-soon SKUs have no artwork yet */}
+        {allImages[currentImageIndex] || product.image ? (
+          <img
+            src={allImages[currentImageIndex] || product.image}
+            alt={`${product.name} - Premium Zero Charcoal Incense`}
+            className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+          />
+        ) : (
+          <div
+            className="w-full h-full flex items-center justify-center"
+            style={{ background: 'linear-gradient(160deg, #1a1a2e 0%, #16213e 100%)' }}
+            data-testid={`product-no-image-${product.id}`}
+          >
+            <span
+              className="text-5xl font-bold opacity-30"
+              style={{ fontFamily: "'Playfair Display', serif", color: '#D4AF37' }}
+            >
+              {product.name?.charAt(0)}
+            </span>
+          </div>
+        )}
         
         {/* Gradient Overlay */}
         <div 
@@ -116,6 +133,17 @@ function ProductCard({ product, onWishlistToggle, isWishlisted, wishlistLoading,
             }}
           >
             {discountPercent}% OFF
+          </div>
+        )}
+
+        {/* Recently launched badge */}
+        {product.isNew && !isComingSoon && (
+          <div
+            className={`absolute ${hasDiscount ? 'top-14' : 'top-4'} left-4 px-3 py-1.5 rounded-full text-xs font-bold`}
+            style={{ background: 'rgba(34,197,94,0.9)', color: 'white' }}
+            data-testid={`product-new-badge-${product.id}`}
+          >
+            New
           </div>
         )}
 
@@ -239,11 +267,19 @@ function ProductCard({ product, onWishlistToggle, isWishlisted, wishlistLoading,
 
         {/* Tagline */}
         <p className="text-xs text-gray-400 mb-3 line-clamp-1">
-          {isComingSoon ? 'Premium Bakhoor • Authentic Arabian Fragrance' : product.tagline}
+          {product.tagline}
         </p>
 
         {/* Price */}
-        {showPrice && priceVals.length > 0 ? (
+        {isComingSoon ? (
+          <div
+            className="text-sm font-semibold tracking-wide"
+            style={{ color: '#c084fc' }}
+            data-testid={`coming-soon-note-${product.id}`}
+          >
+            Launching soon
+          </div>
+        ) : showPrice && priceVals.length > 0 ? (
         <div className="flex items-baseline gap-2" data-testid={`price-block-${product.id}`}>
           <span 
             className="text-xl font-bold"
@@ -287,6 +323,9 @@ export default function FragranceGridServer({ initialProducts = [] }) {
   const [wishlistLoading, setWishlistLoading] = useState({});
   const [quickViewProduct, setQuickViewProduct] = useState(null);
   const [isQuickViewOpen, setIsQuickViewOpen] = useState(false);
+  const [brandKey, setBrandKey] = useState('all');
+  const [sizeFilter, setSizeFilter] = useState('all');
+  const [priceFilter, setPriceFilter] = useState('all');
   
   // Client-side fallback fetch if server-side didn't provide products
   useEffect(() => {
@@ -378,6 +417,76 @@ export default function FragranceGridServer({ initialProducts = [] }) {
   // Show empty state if no products were passed from server
   const hasNoProducts = !fragrances || fragrances.length === 0;
 
+  const activeBrand = HOUSE_BRANDS.find(b => b.key === brandKey) || null;
+  const showAddrikaFilters = brandKey === 'addrika';
+  const filtersDirty = brandKey !== 'all' || sizeFilter !== 'all' || priceFilter !== 'all';
+
+  const clearFilters = () => {
+    setBrandKey('all');
+    setSizeFilter('all');
+    setPriceFilter('all');
+  };
+
+  const handleBrandChange = (key) => {
+    setBrandKey(key);
+    if (key !== 'addrika') {
+      setSizeFilter('all');
+      setPriceFilter('all');
+    }
+  };
+
+  // Sizes available inside the Addrika range, for the size chips
+  const addrikaSizes = useMemo(() => {
+    const addrika = HOUSE_BRANDS.find(b => b.key === 'addrika');
+    const cats = addrika?.categories || [];
+    const sizes = new Set();
+    fragrances.forEach(p => {
+      if (!cats.includes(p.category || p.type)) return;
+      (p.sizes || []).forEach(s => s.size && sizes.add(s.size));
+    });
+    return Array.from(sizes);
+  }, [fragrances]);
+
+  const PRICE_BANDS = [
+    { key: 'under-150', label: 'Under ₹150', max: 149 },
+    { key: '150-300', label: '₹150 – ₹300', min: 150, max: 300 },
+    { key: 'above-300', label: 'Above ₹300', min: 301 },
+  ];
+
+  const visibleFragrances = useMemo(() => {
+    let list = fragrances;
+
+    if (activeBrand) {
+      const cats = activeBrand.categories || [];
+      list = list.filter(p => cats.includes(p.category || p.type));
+    }
+
+    if (showAddrikaFilters && sizeFilter !== 'all') {
+      list = list.filter(p => (p.sizes || []).some(s => s.size === sizeFilter));
+    }
+
+    if (showAddrikaFilters && priceFilter !== 'all') {
+      const band = PRICE_BANDS.find(b => b.key === priceFilter);
+      if (band) {
+        list = list.filter(p =>
+          (p.sizes || []).some(s =>
+            typeof s.price === 'number' &&
+            (band.min === undefined || s.price >= band.min) &&
+            (band.max === undefined || s.price <= band.max)
+          )
+        );
+      }
+    }
+
+    return list;
+  }, [fragrances, activeBrand, showAddrikaFilters, sizeFilter, priceFilter]);
+
+  const chipStyle = (active) => ({
+    background: active ? 'rgba(212,175,55,0.16)' : 'transparent',
+    border: `1px solid ${active ? 'rgba(212,175,55,0.7)' : 'rgba(212,175,55,0.25)'}`,
+    color: active ? '#D4AF37' : undefined,
+  });
+
   return (
     <section 
       id="fragrances" 
@@ -417,10 +526,97 @@ export default function FragranceGridServer({ initialProducts = [] }) {
             Premium Incense Collection
           </h2>
           <p className="text-lg sm:text-xl max-w-3xl mx-auto mb-10 text-[#666] dark:text-gray-300">
-            Premium charcoal-free agarbattis, bambooless dhoop, and authentic bakhoor — each offering a pure, 
+            Premium charcoal-free agarbattis, dhoop sticks, and authentic bakhoor — each offering a pure, 
             low-smoke aromatherapy experience supporting artisan communities across India
           </p>
         </div>
+
+        {/* Shop by brand + Addrika size/price filters */}
+        {!loading && !error && !hasNoProducts && (
+          <div className="mb-12" data-testid="shop-by-brand">
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <button
+                onClick={() => handleBrandChange('all')}
+                className="px-5 py-2 rounded-full text-sm font-medium tracking-wide transition-all text-[#2B3A4A] dark:text-gray-300"
+                style={chipStyle(brandKey === 'all')}
+                data-testid="brand-filter-all"
+              >
+                All fragrances
+              </button>
+              {HOUSE_BRANDS.map(b => (
+                <button
+                  key={b.key}
+                  onClick={() => handleBrandChange(b.key)}
+                  className="px-5 py-2 rounded-full text-sm font-medium tracking-wide transition-all flex items-center gap-2 text-[#2B3A4A] dark:text-gray-300"
+                  style={chipStyle(brandKey === b.key)}
+                  data-testid={`brand-filter-${b.key}`}
+                >
+                  <img src={b.logo} alt="" className="h-5 w-auto object-contain" />
+                  {b.name}
+                  <span className="hidden sm:inline text-xs opacity-60">· {b.range}</span>
+                </button>
+              ))}
+              {filtersDirty && (
+                <button
+                  onClick={clearFilters}
+                  className="px-5 py-2 rounded-full text-sm font-medium underline-offset-4 hover:underline text-[#666] dark:text-gray-400"
+                  data-testid="clear-filters"
+                >
+                  Clear filters
+                </button>
+              )}
+            </div>
+
+            {showAddrikaFilters && (
+              <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-4" data-testid="addrika-filters">
+                <div className="flex flex-wrap items-center justify-center gap-2">
+                  <span className="text-xs uppercase tracking-[0.2em] text-[#999] dark:text-gray-500 mr-1">Size</span>
+                  <button
+                    onClick={() => setSizeFilter('all')}
+                    className="px-3 py-1.5 rounded-full text-xs text-[#2B3A4A] dark:text-gray-300"
+                    style={chipStyle(sizeFilter === 'all')}
+                    data-testid="size-filter-all"
+                  >
+                    Any
+                  </button>
+                  {addrikaSizes.map(s => (
+                    <button
+                      key={s}
+                      onClick={() => setSizeFilter(s)}
+                      className="px-3 py-1.5 rounded-full text-xs text-[#2B3A4A] dark:text-gray-300"
+                      style={chipStyle(sizeFilter === s)}
+                      data-testid={`size-filter-${s}`}
+                    >
+                      {s}
+                    </button>
+                  ))}
+                </div>
+                <div className="flex flex-wrap items-center justify-center gap-2">
+                  <span className="text-xs uppercase tracking-[0.2em] text-[#999] dark:text-gray-500 mr-1">Price</span>
+                  <button
+                    onClick={() => setPriceFilter('all')}
+                    className="px-3 py-1.5 rounded-full text-xs text-[#2B3A4A] dark:text-gray-300"
+                    style={chipStyle(priceFilter === 'all')}
+                    data-testid="price-filter-all"
+                  >
+                    Any
+                  </button>
+                  {PRICE_BANDS.map(b => (
+                    <button
+                      key={b.key}
+                      onClick={() => setPriceFilter(b.key)}
+                      className="px-3 py-1.5 rounded-full text-xs text-[#2B3A4A] dark:text-gray-300"
+                      style={chipStyle(priceFilter === b.key)}
+                      data-testid={`price-filter-${b.key}`}
+                    >
+                      {b.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
         
         {/* Loading State - only if explicitly loading */}
         {loading && (
@@ -463,8 +659,23 @@ export default function FragranceGridServer({ initialProducts = [] }) {
 
         {/* Product Grid */}
         {!loading && !error && !hasNoProducts && (
+          visibleFragrances.length === 0 ? (
+            <div className="py-20 text-center" data-testid="no-filter-results">
+              <p className="text-lg text-[#666] dark:text-gray-400 mb-4">
+                Nothing matches these filters yet.
+              </p>
+              <button
+                onClick={clearFilters}
+                className="px-6 py-3 rounded-xl font-semibold"
+                style={{ backgroundColor: '#D4AF37', color: '#1a1a2e' }}
+                data-testid="clear-filters-empty"
+              >
+                Clear filters
+              </button>
+            </div>
+          ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {fragrances.map((product) => (
+            {visibleFragrances.map((product) => (
               <ProductCard
                 key={product.id}
                 product={product}
@@ -476,6 +687,7 @@ export default function FragranceGridServer({ initialProducts = [] }) {
               />
             ))}
           </div>
+          )
         )}
         
         {/* Bottom tagline */}
@@ -485,7 +697,7 @@ export default function FragranceGridServer({ initialProducts = [] }) {
               Low Smoke • Zero Charcoal • 40-50 Min Burn
             </p>
             <p className="text-sm text-[#999] dark:text-gray-500">
-              All agarbattis are charcoal-free, dhoop is bambooless, producing over 60% less smoke while supporting local artisan communities
+              All agarbattis are charcoal-free and our dhoop sticks have no bamboo core, producing over 60% less smoke — and every dhoop jar ships with a complimentary dhoop stand and a small matchbox
             </p>
           </div>
         )}

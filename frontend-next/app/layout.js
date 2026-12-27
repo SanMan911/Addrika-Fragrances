@@ -17,7 +17,7 @@ export const metadata = {
     default: `${BRAND.name} - Premium Incense | ${BRAND.tagline}`,
     template: `%s | ${BRAND.name} Premium Incense`
   },
-  description: `${BRAND.name} Fragrances by Centsibl Traders — India\'s premium charcoal-free incense brand. Shop luxury agarbatti (Kesar Chandan, Regal Rose, Oriental Oudh), bambooless dhoop, and authentic Arabian bakhoor (Omani & Yemeni). Over 60% less smoke, ethically sourced ingredients. Perfect for meditation, yoga, puja, and luxury home fragrance. Free shipping above ₹499.`,
+  description: `${BRAND.name} Fragrances by Centsibl Traders — India\'s premium charcoal-free incense brand. Shop luxury agarbatti (Kesar Chandan, Regal Rose, Oriental Oudh), dhoop sticks, and authentic Arabian bakhoor (Omani & Yemeni). Over 60% less smoke, ethically sourced ingredients. Perfect for meditation, yoga, puja, and luxury home fragrance. Free shipping above ₹499.`,
   keywords: BRAND.seo.keywords,
   authors: [{ name: 'Centsibl Traders Private Limited', url: 'https://centraders.com' }],
   creator: 'Centsibl Traders',
@@ -33,7 +33,7 @@ export const metadata = {
     url: 'https://centraders.com',
     siteName: `${BRAND.name} Fragrances`,
     title: `${BRAND.name} Fragrances - Premium Charcoal-Free Incense | Agarbatti, Dhoop & Bakhoor`,
-    description: 'India\'s premium charcoal-free incense brand. Luxury agarbatti, bambooless dhoop & authentic Arabian bakhoor. Over 60% less smoke. Perfect for meditation, yoga & puja. Free shipping above ₹499.',
+    description: 'India\'s premium charcoal-free incense brand. Luxury agarbatti, dhoop sticks & authentic Arabian bakhoor. Over 60% less smoke. Perfect for meditation, yoga & puja. Free shipping above ₹499.',
     images: [
       {
         url: '/og-image.png',
@@ -46,7 +46,7 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: `${BRAND.name} Fragrances - Premium Incense for Meditation & Luxury`,
-    description: 'Charcoal-free agarbatti, bambooless dhoop & authentic Arabian bakhoor. Over 60% less smoke, ethically sourced. Shop now.',
+    description: 'Charcoal-free agarbatti, dhoop sticks & authentic Arabian bakhoor. Over 60% less smoke, ethically sourced. Shop now.',
     images: ['/og-image.png'],
     creator: BRAND.social.twitterCreator,
   },
@@ -121,12 +121,12 @@ export default function RootLayout({ children }) {
               "alternateName": [BRAND.name, `${BRAND.name} Fragrances`, `${BRAND.name} Incense`],
               "url": "https://centraders.com",
               "logo": BRAND.logo.logoUrlAbs,
-              "description": `${BRAND.name} is India's premium charcoal-free incense brand offering luxury agarbatti, bambooless dhoop, and authentic Arabian bakhoor. Ethically sourced ingredients, over 60% less smoke. Perfect for meditation, yoga, puja, and luxury home fragrance.`,
+              "description": `${BRAND.name} is India's premium charcoal-free incense brand offering luxury agarbatti, dhoop sticks, and authentic Arabian bakhoor. Ethically sourced ingredients, over 60% less smoke. Perfect for meditation, yoga, puja, and luxury home fragrance.`,
               "foundingDate": "2022",
               "knowsAbout": [
                 "Premium Incense Manufacturing",
                 "Charcoal-Free Agarbatti",
-                "Bambooless Dhoop",
+                "Dhoop Sticks",
                 "Arabian Bakhoor",
                 "Meditation Incense",
                 "Luxury Home Fragrance",
@@ -176,7 +176,7 @@ export default function RootLayout({ children }) {
               "name": `${BRAND.name} - Premium Natural Incense`,
               "alternateName": [`${BRAND.name} Fragrances`, `${BRAND.name} Incense Store`, "Centraders"],
               "url": "https://centraders.com",
-              "description": `Shop premium charcoal-free incense sticks, bambooless dhoop, and authentic Arabian bakhoor from ${BRAND.name}. Over 60% less smoke, ethically sourced, perfect for meditation and luxury home fragrance.`,
+              "description": `Shop premium charcoal-free incense sticks, dhoop sticks, and authentic Arabian bakhoor from ${BRAND.name}. Over 60% less smoke, ethically sourced, perfect for meditation and luxury home fragrance.`,
               "inLanguage": "en-IN",
               "potentialAction": {
                 "@type": "SearchAction",
@@ -201,7 +201,7 @@ export default function RootLayout({ children }) {
               "alternateName": `${BRAND.name} Fragrances Online Store`,
               "image": BRAND.logo.logoUrlAbs,
               "url": "https://centraders.com",
-              "description": `Official online store for ${BRAND.name} premium incense. Buy charcoal-free agarbatti, bambooless dhoop, and Arabian bakhoor with free shipping above ₹499 across India.`,
+              "description": `Official online store for ${BRAND.name} premium incense. Buy charcoal-free agarbatti, dhoop sticks, and Arabian bakhoor with free shipping above ₹499 across India.`,
               "priceRange": "₹110 - ₹399",
               "currenciesAccepted": "INR",
               "paymentAccepted": "UPI, Credit Card, Debit Card, Net Banking, Razorpay",
@@ -226,9 +226,9 @@ export default function RootLayout({ children }) {
                   },
                   {
                     "@type": "OfferCatalog",
-                    "name": "Premium Bambooless Dhoop",
+                    "name": "Premium Dhoop Sticks",
                     "itemListElement": [
-                      { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Mystical Meharishi Bambooless Dhoop", "url": "https://centraders.com/products/mystical-meharishi" } }
+                      { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Mystical Meharishi Dhoop Sticks", "url": "https://centraders.com/products/mystical-meharishi" } }
                     ]
                   },
                   {

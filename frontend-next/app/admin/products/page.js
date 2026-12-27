@@ -345,14 +345,14 @@ function ProductFormModal({ product, onClose, onSaved }) {
               />
               <span className="text-sm text-slate-300">Active</span>
             </label>
-            {form.category === 'dhoop' && (
+            {false && (
               <label className="flex items-center gap-2 cursor-pointer">
                 <input
                   type="checkbox" checked={form.bambooless}
                   onChange={(e) => setForm({ ...form, bambooless: e.target.checked })}
                   className="rounded border-slate-600 bg-slate-700 text-amber-500 focus:ring-amber-500"
                 />
-                <span className="text-sm text-slate-300">Bambooless</span>
+                <span className="text-sm text-slate-300">Stick-free</span>
               </label>
             )}
           </div>

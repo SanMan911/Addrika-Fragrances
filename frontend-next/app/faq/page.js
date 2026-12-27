@@ -6,11 +6,11 @@ import BRAND from '../../lib/brand.config';
 
 export const metadata = {
   title: `FAQs — Charcoal-Free, Low Smoke Incense Questions Answered`,
-  description: `Find answers to common questions about ${BRAND.name} Fragrances charcoal-free, low smoke incense sticks, bambooless dhoop, and Arabian bakhoor. Learn about ethically sourced ingredients, health benefits, burn time, indoor safety, meditation use, and more.`,
+  description: `Find answers to common questions about ${BRAND.name} Fragrances charcoal-free, low smoke incense sticks, dhoop sticks, and Arabian bakhoor. Learn about ethically sourced ingredients, health benefits, burn time, indoor safety, meditation use, and more.`,
   keywords: [
     `${BRAND.name.toLowerCase()} faq`, `${BRAND.name.toLowerCase()} fragrances questions`, 'low smoke incense questions', 'charcoal-free agarbatti faq',
     'charcoal-free incense benefits', 'ethical incense ingredients', 'incense health safety',
-    'incense safe for meditation', 'best incense for yoga', 'bambooless dhoop faq', 'bakhoor questions'
+    'incense safe for meditation', 'best incense for yoga', 'dhoop sticks faq', 'bakhoor questions'
   ],
 };
 
@@ -21,15 +21,15 @@ const faqs = [
     questions: [
       {
         q: `What makes ${BRAND.name}'s incense sticks low smoke?`,
-        a: `${BRAND.name}'s low smoke formula uses a proprietary charcoal-free design. Our agarbattis use traditional bamboo sticks with a charcoal-free coating, while our dhoop products are completely bambooless. This produces over 60% less smoke than traditional agarbatti while maintaining rich, authentic fragrance that lasts 40-50 minutes per stick.`
+        a: `${BRAND.name}'s low smoke formula uses a proprietary charcoal-free design. Our agarbattis use traditional bamboo sticks with a charcoal-free coating, while our dhoop sticks have no bamboo core at all. This produces over 60% less smoke than traditional agarbatti while maintaining rich, authentic fragrance that lasts 40-50 minutes per stick.`
       },
       {
         q: `What ingredients does ${BRAND.name} use?`,
-        a: "Our incense sticks are crafted with ethically sourced ingredients including: Pure essential oils (sandalwood, rose, oudh, bakhoor), natural flower dust, plant-based resins, aromatic herbs, and natural binders. We never use charcoal or harmful chemicals. Our agarbattis use bamboo sticks, while dhoop products are bambooless."
+        a: "Our incense sticks are crafted with ethically sourced ingredients including: Pure essential oils (sandalwood, rose, oudh, bakhoor), natural flower dust, plant-based resins, aromatic herbs, and natural binders. We never use charcoal or harmful chemicals. Our agarbatti use bamboo sticks, while our dhoop sticks have no bamboo core."
       },
       {
-        q: `Are all ${BRAND.name} products bambooless?`,
-        a: "No, only our Dhoop range is bambooless. Our Agarbatti (incense sticks) use traditional bamboo sticks with a charcoal-free coating. The dhoop products are completely bambooless and stick-free, offering a different experience with the same premium fragrances."
+        q: `Do your dhoop sticks have a bamboo core?`,
+        a: "No. Our dhoop sticks have no bamboo core at all, while our agarbatti use a traditional bamboo stick with a charcoal-free coating — a different experience with the same premium fragrances."
       },
       {
         q: `How long does each ${BRAND.name} incense stick burn?`,
