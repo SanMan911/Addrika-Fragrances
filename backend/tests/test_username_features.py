@@ -13,7 +13,7 @@ import time
 import random
 import string
 
-BASE_URL = os.environ.get('REACT_APP_BACKEND_URL', 'https://aarohmm-preview--3lakum3b.preview.emergentagent.com').rstrip('/')
+BASE_URL = os.environ.get('REACT_APP_BACKEND_URL', 'https://aarohmm-shop--65o83coi.preview.emergentagent.com').rstrip('/')
 
 
 def generate_random_string(length=8):

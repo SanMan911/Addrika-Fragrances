@@ -582,7 +582,7 @@ async def admin_onboard_waitlist_retailer(
 
         portal_url = os.environ.get(
             "FRONTEND_PUBLIC_URL",
-            "https://aarohmm-preview--3lakum3b.preview.emergentagent.com",
+            "https://aarohmm-shop--65o83coi.preview.emergentagent.com",
         ).rstrip("/")
         link = f"{portal_url}/retailer/setup-password?token={invite_token}"
         html = f"""

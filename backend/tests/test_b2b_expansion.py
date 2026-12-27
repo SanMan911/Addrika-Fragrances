@@ -9,7 +9,7 @@ import httpx
 
 BASE = os.environ.get(
     "BACKEND_URL",
-    "https://aarohmm-preview--3lakum3b.preview.emergentagent.com",
+    "https://aarohmm-shop--65o83coi.preview.emergentagent.com",
 )
 
 

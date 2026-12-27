@@ -20,7 +20,7 @@ import os
 
 BASE_URL = os.environ.get('REACT_APP_BACKEND_URL')
 if not BASE_URL:
-    BASE_URL = "https://aarohmm-preview--3lakum3b.preview.emergentagent.com"
+    BASE_URL = "https://aarohmm-shop--65o83coi.preview.emergentagent.com"
 BASE_URL = BASE_URL.rstrip('/')
 
 class TestCheckoutWeightFix:

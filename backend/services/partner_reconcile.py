@@ -124,7 +124,7 @@ async def record_outbound_attempt(
 def _base_url() -> str:
     return os.environ.get(
         "AMARDEEP_API_BASE",
-        "https://aarohmm-preview--3lakum3b.preview.emergentagent.com",
+        "https://aarohmm-shop--65o83coi.preview.emergentagent.com",
     ).rstrip("/")
 
 

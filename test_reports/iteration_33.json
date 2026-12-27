@@ -89,15 +89,15 @@
   "context_for_next_testing_agent": "Admin panel refactored to modular structure. Test session created: ***REMOVED***. To test admin UI, set this token in localStorage (addrika_session_token) and cookies (session_token). All 9 admin pages under /admin route: Overview, Orders, Analytics, Users, Marketing, Content, Inventory, Inquiries, Settings.",
 
   "tested_urls": [
-    "https://aarohmm-preview--3lakum3b.preview.emergentagent.com/admin",
-    "https://aarohmm-preview--3lakum3b.preview.emergentagent.com/admin/login",
-    "https://aarohmm-preview--3lakum3b.preview.emergentagent.com/admin/orders",
-    "https://aarohmm-preview--3lakum3b.preview.emergentagent.com/admin/analytics",
-    "https://aarohmm-preview--3lakum3b.preview.emergentagent.com/admin/users",
-    "https://aarohmm-preview--3lakum3b.preview.emergentagent.com/admin/marketing",
-    "https://aarohmm-preview--3lakum3b.preview.emergentagent.com/admin/content",
-    "https://aarohmm-preview--3lakum3b.preview.emergentagent.com/admin/inventory",
-    "https://aarohmm-preview--3lakum3b.preview.emergentagent.com/admin/inquiries",
-    "https://aarohmm-preview--3lakum3b.preview.emergentagent.com/admin/settings"
+    "https://aarohmm-shop--65o83coi.preview.emergentagent.com/admin",
+    "https://aarohmm-shop--65o83coi.preview.emergentagent.com/admin/login",
+    "https://aarohmm-shop--65o83coi.preview.emergentagent.com/admin/orders",
+    "https://aarohmm-shop--65o83coi.preview.emergentagent.com/admin/analytics",
+    "https://aarohmm-shop--65o83coi.preview.emergentagent.com/admin/users",
+    "https://aarohmm-shop--65o83coi.preview.emergentagent.com/admin/marketing",
+    "https://aarohmm-shop--65o83coi.preview.emergentagent.com/admin/content",
+    "https://aarohmm-shop--65o83coi.preview.emergentagent.com/admin/inventory",
+    "https://aarohmm-shop--65o83coi.preview.emergentagent.com/admin/inquiries",
+    "https://aarohmm-shop--65o83coi.preview.emergentagent.com/admin/settings"
   ]
 }
