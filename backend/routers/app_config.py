@@ -75,7 +75,7 @@ DEFAULT_CONTACT = {
 }
 
 DEFAULT_SOCIAL = {
-    "instagram": "https://www.instagram.com/aarohmm.fragrances",
+    "instagram": "https://www.instagram.com/centsibl.traders",
     "website": "https://centraders.com",
 }
 

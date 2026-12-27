@@ -4,7 +4,7 @@ import BRAND from '../lib/brand.config';
 
 // Parent-company mark for the header: full wordmark on tablet and up,
 // the standalone "C" mark on narrow phones.
-export default function CompanyLogo({ className = 'h-9 md:h-11' }) {
+export default function CompanyLogo({ className = 'h-12 md:h-16' }) {
   const { src, srcMark, alt } = BRAND.companyLogo;
 
   return (
@@ -18,7 +18,7 @@ export default function CompanyLogo({ className = 'h-9 md:h-11' }) {
         src={src}
         alt={alt}
         className="hidden sm:block h-full w-auto object-contain"
-        style={{ maxWidth: '220px' }}
+        style={{ maxWidth: '300px' }}
       />
     </span>
   );

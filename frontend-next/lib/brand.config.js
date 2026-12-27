@@ -67,8 +67,8 @@ const HOUSE_BRANDS = [
 ];
 const TAGLINE = 'Where Fragrance Becomes Atmosphere…';
 const DOMAIN = 'centraders.com';
-const INSTAGRAM_HANDLE = '@aarohmm.fragrances';
-const INSTAGRAM_SLUG = 'aarohmm.fragrances';
+const INSTAGRAM_HANDLE = '@centsibl.traders';
+const INSTAGRAM_SLUG = 'centsibl.traders';
 const TWITTER_CREATOR = '@aarohmm_incense';
 
 // Parent-company mark used top-left in the site header. Drop the real file into

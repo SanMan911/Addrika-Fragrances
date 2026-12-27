@@ -74,6 +74,6 @@ BRAND = Brand(
     email=os.environ.get("BRAND_EMAIL", "contact.us@centraders.com"),
     phone=os.environ.get("BRAND_PHONE", "+91 8377020402"),
     whatsapp=os.environ.get("BRAND_WHATSAPP", "+91 8377020402"),
-    instagram=os.environ.get("BRAND_INSTAGRAM", "@aarohmm.fragrances"),
+    instagram=os.environ.get("BRAND_INSTAGRAM", "@centsibl.traders"),
     colors=BrandColors(),
 )

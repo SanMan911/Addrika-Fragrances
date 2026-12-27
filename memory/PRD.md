@@ -848,3 +848,20 @@ normal push is rejected as a non-fast-forward.
 - Testing: iteration_134 — backend 7/7 pass, all requested features pass; the two
   reported PDP bugs and the filter-row bug are fixed and re-verified by screenshot.
 - Still ON HOLD per user: retailer registration E2E, dedicated brand pages.
+
+### Update 2026-12-27c (Header logo size, Instagram handle, footer logo)
+- `CompanyLogo.js`: header Centsibl mark enlarged `h-9 md:h-11` → `h-12 md:h-16`,
+  maxWidth 220 → 300px (header bar is h-20, fits comfortably).
+- `Footer.js`: dual AAROHMM | ADDRIKA lockup replaced with the same Centsibl
+  Traders company logo (`BRAND.companyLogo.src`), h-16 md:h-20, no invert filter.
+- **Instagram handle changed everywhere**: `@aarohmm.fragrances` →
+  `@centsibl.traders` (frontend `lib/brand.config.js` handle+slug, backend
+  `config/brand.py` default, `routers/app_config.py`, `services/brochure_pdf.py`,
+  `services/email_service.py`, `backend/.env` BRAND_INSTAGRAM). All downstream
+  usages (InstagramFeed, footer social link, JSON-LD sameAs, emails, brochure PDF)
+  read from these, so they picked it up automatically.
+- Next.js runs in PRODUCTION mode (`next start`) — a `yarn build` + frontend
+  restart is REQUIRED after any frontend change in this pod.
+- Verified by screenshot (header + footer) and HTML grep for `centsibl.traders`.
+- Still ON HOLD per user: retailer registration E2E, dedicated brand pages,
+  reorder-in-one-tap, restock broadcast.

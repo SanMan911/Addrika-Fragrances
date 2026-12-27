@@ -40,7 +40,7 @@ COMPANY_ADDRESS = os.environ.get(
 COMPANY_EMAIL = os.environ.get("SELLER_EMAIL", "contact.us@centraders.com")
 COMPANY_PHONE = os.environ.get("SELLER_PHONE", "+91 96672 69711")
 COMPANY_WEBSITE = "centraders.com"
-INSTAGRAM = "@aarohmm.fragrances"
+INSTAGRAM = "@centsibl.traders"
 
 # ----- Fonts (Noto Sans bundled with the repo — has the ₹ glyph) -----
 # Fonts ship inside the repo at backend/fonts/ so they survive container

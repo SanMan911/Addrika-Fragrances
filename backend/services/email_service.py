@@ -861,7 +861,7 @@ def get_welcome_subscriber_html(name: str = None) -> str:
             <tr>
                 <td style="background-color: #f9f7f4; padding: 20px 30px; text-align: center;">
                     <p style="color: #666; margin: 0; font-size: 14px;">Follow us on Instagram</p>
-                    <a href="https://instagram.com/aarohmm.fragrances" style="color: #d4af37; font-weight: bold;">@aarohmm.fragrances</a>
+                    <a href="https://instagram.com/centsibl.traders" style="color: #d4af37; font-weight: bold;">@centsibl.traders</a>
                 </td>
             </tr>
             <tr>
@@ -910,7 +910,7 @@ def get_instagram_notification_html(post_url: str, caption: str = None, image_ur
             </tr>
             <tr>
                 <td style="background-color: #f9f7f4; padding: 20px 30px; text-align: center;">
-                    <a href="https://instagram.com/aarohmm.fragrances" style="color: #d4af37; font-weight: bold;">@aarohmm.fragrances</a>
+                    <a href="https://instagram.com/centsibl.traders" style="color: #d4af37; font-weight: bold;">@centsibl.traders</a>
                 </td>
             </tr>
             <tr>
