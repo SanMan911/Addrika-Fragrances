@@ -10,9 +10,9 @@ export default function ProductGallery({ product, initialSizeIndex = 0 }) {
   
   // Get images for the currently selected size
   const selectedSize = product.sizes[selectedSizeIndex];
-  const images = selectedSize?.images?.length > 0 
-    ? selectedSize.images 
-    : [product.image];
+  const images = (selectedSize?.images?.length > 0
+    ? selectedSize.images
+    : [product.image]).filter(Boolean);
   
   // Reset image index when size changes
   useEffect(() => {
@@ -50,14 +50,31 @@ export default function ProductGallery({ product, initialSizeIndex = 0 }) {
           boxShadow: '0 20px 60px rgba(0,0,0,0.4)'
         }}
       >
-        <Image
-          src={images[currentImageIndex]}
-          alt={`${product.name} - ${selectedSize?.size || ''}`}
-          fill
-          priority
-          sizes="(max-width: 1024px) 100vw, 50vw"
-          className="object-contain p-8"
-        />
+        {images.length > 0 ? (
+          <Image
+            src={images[currentImageIndex]}
+            alt={`${product.name} - ${selectedSize?.size || ''}`}
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-contain p-8"
+          />
+        ) : (
+          <div
+            className="absolute inset-0 flex flex-col items-center justify-center gap-4"
+            data-testid="gallery-no-image"
+          >
+            <span
+              className="text-7xl font-bold opacity-30"
+              style={{ fontFamily: "'Playfair Display', serif", color: '#D4AF37' }}
+            >
+              {product.name?.charAt(0)}
+            </span>
+            <span className="text-xs uppercase tracking-[0.3em]" style={{ color: '#c084fc' }}>
+              Photos coming soon
+            </span>
+          </div>
+        )}
         
         {/* Navigation Arrows - only show if multiple images */}
         {images.length > 1 && (
@@ -113,9 +130,11 @@ export default function ProductGallery({ product, initialSizeIndex = 0 }) {
       )}
       
       {/* Size indicator */}
-      <p className="text-sm text-gray-400 text-center">
-        Showing images for: <span className="text-[#D4AF37] font-medium">{selectedSize?.sizeLabel || selectedSize?.size}</span>
-      </p>
+      {selectedSize && (
+        <p className="text-sm text-gray-400 text-center">
+          Showing images for: <span className="text-[#D4AF37] font-medium">{selectedSize?.sizeLabel || selectedSize?.size}</span>
+        </p>
+      )}
     </div>
   );
 }

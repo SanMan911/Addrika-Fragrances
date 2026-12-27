@@ -30,6 +30,14 @@ const nextConfig = {
         protocol: 'https',
         hostname: 'static.prod-images.emergentagent.com',
       },
+      {
+        protocol: 'https',
+        hostname: '**.emergentagent.net',
+      },
+      {
+        protocol: 'https',
+        hostname: '**.emergentagent.com',
+      },
     ],
   },
   

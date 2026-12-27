@@ -1,0 +1,42 @@
+{
+  "summary": "Iter134: tested the house-of-brands hero, the Centsibl header logo, the Brand Story Strip, Shop-by-brand plus Addrika size/price filters, coming-soon dhoop placeholder cards, the Belpatra New badge, a scan for banned 'bambooless'/'dhoop cone' wording, the /api/products catalogue and the cart guard. Every requested feature works. Backend 7/7 pytest pass. One real defect found outside the requested scope: the main image on the Blissful Belpatra product page (PDP) is broken because its image host is missing from the Next.js image allow-list. The coming-soon PDPs also show a broken image icon and empty sections.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "GET /api/products", "issue": "Bold Bakhoor has category 'agarbatti', so its card badge reads 'Agarbatti'. This existed before this iteration; Addrika filtering is still correct."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "PDP /products/bilvapatra-fragrance main image", "issue": "Broken image (naturalWidth 0). RCA: next/image requests the host customer-assets-agu9un31.emergentagent.net, which is not in next.config.js images.remotePatterns. /_next/image returns HTTP 400. The grid uses a plain <img>, so the image shows fine there. Fix: add { protocol:'https', hostname:'**.emergentagent.net' } (or that exact host) to remotePatterns, then yarn build and restart the frontend.", "selector": "main img (PDP gallery)", "priority": "HIGH"},
+      {"component": "PDP /products/<coming-soon-id> (classic-chandan-dhoop etc.)", "issue": "image is '', so the gallery renders <img src=''> and shows a broken-image icon. The page also shows an empty 'FRAGRANCE NOTES' heading, an empty 'SELECT SIZE' heading, a quantity stepper, '0 (0 reviews)' and an empty 'Showing images for:'. The Notify Me button works. Suggest the same gold-monogram placeholder used on the grid card and hiding the empty sections. These URLs are listed in sitemap.xml, so real visitors can reach them.", "selector": "[data-testid=notify-me-btn-classic-chandan-dhoop] page", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [
+      {"flow": "Addrika size + price filters combined", "issue": "Size and price are checked against different size rows. Example: size 50g + 'Above Rs300' still shows Kesar Chandan, because its 50g pack is Rs110 and its 200g pack is Rs402. Both filters should be checked against the same size row. Also, a price between 149 and 150 (e.g. 149.5) falls between the price bands and matches neither.", "affected_selectors": ["[data-testid^=size-filter-]", "[data-testid^=price-filter-]"]}
+    ],
+    "design_issues": [
+      {"screen": "Grid card / PDP Mystical Meharishi", "issues": ["The product photo shows 'ADDRIKA Mystical Meharishi' on the jar label, but dhoop now belongs to the Aarohmm brand. The photo needs replacing (user asset)."]},
+      {"screen": "Brand Story Strip", "issues": ["Both 'Shop Aarohmm' and 'Shop Addrika' go to plain /products and do not pre-select the brand filter. Optional: /products?brand=<key> with the filter pre-applied."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_iter134_dhoop_brand_filter.py", "/app/test_reports/pytest/iter134.xml"],
+  "action_items": [
+    "Add the *.emergentagent.net image host to frontend-next/next.config.js images.remotePatterns so the Belpatra PDP image (customer-assets-agu9un31.emergentagent.net) loads, then rebuild",
+    "Coming-soon PDP: render a placeholder instead of <img src=''>, and hide the empty notes, size, quantity and review sections",
+    "Optional: check size and price against the same size row when both Addrika filters are set",
+    "Optional: remove the dead 'bambooless-dhoop-8inch' slug from the fallback list in app/sitemap.js (that URL returns 404)"
+  ],
+  "critical_code_review_comments": [
+    "FragranceGridServer.js is 714 lines (over the 700 limit). Split ProductCard and the filter bar into their own files.",
+    "PRICE_BANDS is redefined on every render inside the component while being used in useMemo (not in its deps). Move it to module scope.",
+    "admin/products/page.js still sends a 'bambooless' field (null or false) on save. It is hidden in the UI and stripped by the startup $unset, but it writes the field back to the DB until the next restart.",
+    "app/sitemap.js fallback list still contains 'bambooless-dhoop-8inch'."
+  ],
+  "updated_files": ["/app/backend/tests/test_iter134_dhoop_brand_filter.py"],
+  "success_rate": {"backend": "100% (7/7)", "frontend": "100% of the requested features; 1 out-of-scope PDP image bug found"},
+  "seed_data_creation": "None. Created carts only under the session TEST_iter134_<hex> and deleted them in the test.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "networkidle never settles (analytics), so use domcontentloaded plus waits. Dismiss the cookie banner with text=Decline. The CartItem POST body needs name, image, mrp and price. Verified: hero logos are both 190px tall at 1920 and 96px at 390. The header shows the CT wordmark (90x44) on desktop and the C mark (36x36) on mobile. Aarohmm filter shows 5 cards, Addrika 7, All 12. The Addrika chips are 50g/200g/20g plus 3 price bands. The 20g + Under Rs150 combination shows the empty state with a working Clear button. The 6 pages scanned have no 'bambooless', 'dhoop cone' or 'cones' text.",
+  "rca of the issue": "Belpatra PDP image: the product image URL host customer-assets-agu9un31.emergentagent.net is missing from next.config.js remotePatterns, which only allows customer-assets.emergentagent.com. GET /_next/image?url=<that host> returns 400."
+}

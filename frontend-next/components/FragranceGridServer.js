@@ -241,7 +241,7 @@ function ProductCard({ product, onWishlistToggle, isWishlisted, wishlistLoading,
       {/* Product Info */}
       <div className="p-5 relative">
         {/* Rating */}
-        {!isComingSoon && (
+        {!isComingSoon && product.reviews > 0 && (
         <div className="flex items-center gap-1 mb-2">
           {[...Array(5)].map((_, i) => (
             <Star
@@ -312,6 +312,12 @@ function ProductCard({ product, onWishlistToggle, isWishlisted, wishlistLoading,
     </div>
   );
 }
+
+const PRICE_BANDS = [
+  { key: 'under-150', label: 'Under ₹150', max: 149.99 },
+  { key: '150-300', label: '₹150 – ₹300', min: 150, max: 300 },
+  { key: 'above-300', label: 'Above ₹300', min: 300.01 },
+];
 
 // Main FragranceGrid Component - Accepts pre-fetched products with client-side fallback
 export default function FragranceGridServer({ initialProducts = [] }) {
@@ -447,12 +453,6 @@ export default function FragranceGridServer({ initialProducts = [] }) {
     return Array.from(sizes);
   }, [fragrances]);
 
-  const PRICE_BANDS = [
-    { key: 'under-150', label: 'Under ₹150', max: 149 },
-    { key: '150-300', label: '₹150 – ₹300', min: 150, max: 300 },
-    { key: 'above-300', label: 'Above ₹300', min: 301 },
-  ];
-
   const visibleFragrances = useMemo(() => {
     let list = fragrances;
 
@@ -461,21 +461,20 @@ export default function FragranceGridServer({ initialProducts = [] }) {
       list = list.filter(p => cats.includes(p.category || p.type));
     }
 
-    if (showAddrikaFilters && sizeFilter !== 'all') {
-      list = list.filter(p => (p.sizes || []).some(s => s.size === sizeFilter));
-    }
-
-    if (showAddrikaFilters && priceFilter !== 'all') {
+    if (showAddrikaFilters && (sizeFilter !== 'all' || priceFilter !== 'all')) {
       const band = PRICE_BANDS.find(b => b.key === priceFilter);
-      if (band) {
-        list = list.filter(p =>
-          (p.sizes || []).some(s =>
-            typeof s.price === 'number' &&
-            (band.min === undefined || s.price >= band.min) &&
-            (band.max === undefined || s.price <= band.max)
-          )
-        );
-      }
+      // Both chips are matched against the SAME size row, so "50g + above ₹300"
+      // only matches a 50g pack that actually costs over ₹300.
+      list = list.filter(p =>
+        (p.sizes || []).some(s => {
+          if (sizeFilter !== 'all' && s.size !== sizeFilter) return false;
+          if (!band) return true;
+          if (typeof s.price !== 'number') return false;
+          if (band.min !== undefined && s.price < band.min) return false;
+          if (band.max !== undefined && s.price > band.max) return false;
+          return true;
+        })
+      );
     }
 
     return list;

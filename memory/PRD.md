@@ -818,3 +818,33 @@ normal push is rejected as a non-fast-forward.
   fields added to HOUSE_BRANDS, so a third brand gets a panel automatically.
 - Verified: build clean, desktop + mobile screenshots, panel expand works.
 - Retailer registration E2E still ON HOLD per user.
+
+### Update 2026-12-27b (Dhoop sticks wording, coming-soon jars, Shop-by-brand filters)
+- **Hero Addrika logo** replaced with the supplied gold "A" emblem (public asset
+  URL in `HOUSE_BRANDS[1].logo`); both hero logos share one fixed-height slot so
+  they render at equal size (190px @1920, 96px @390).
+- **Wording purge**: no "bambooless" or "dhoop cone" anywhere user-facing
+  (layout/SEO metadata, FAQ, low-smoke, our-quality, why-zero-charcoal, products,
+  grid copy, marquee, brand.config, backend product data). Dhoop = dhoop STICKS,
+  and every dhoop jar ships with a complimentary dhoop stand + small matchbox
+  (Meharishi `includes` now "Dhoop Stand", "Small Safety Matchbox (20 matches)").
+- **Blissful Belpatra**: renamed, launched (comingSoon=false), `isNew` true → green
+  "New" badge, and re-classified type/category `dhoop` (its jar art reads "AAROHMM
+  … PREMIUM DHOOP"). OPEN QUESTION for user: it still carries the old 50g / ₹110
+  size row — jar pricing needs confirmation.
+- **3 coming-soon dhoop jars** added to `_DEFAULT_PRODUCTS` + insert migration:
+  `classic-chandan-dhoop`, `kesar-kasturi-dhoop`, `flora-fragrance-dhoop` — no
+  image, no sizes, "Coming Soon" badge, "Launching soon" instead of a price,
+  card not clickable, PDP shows a gold monogram + "Photos coming soon" and only
+  the Notify Me button.
+- **Shop by brand** in `FragranceGridServer.js`: All / Aarohmm (dhoop) / Addrika
+  (agarbatti + bakhoor) + Clear filters. Inside Addrika only, size chips and price
+  bands, both matched against the SAME size row. HOUSE_BRANDS now carries
+  `categories`, so a third brand gets its own chip automatically.
+- **Fixes from iteration_134**: `**.emergentagent.net/.com` added to next.config
+  images.remotePatterns (Belpatra PDP image was 400), empty rating/notes/size/
+  quantity sections hidden when a SKU has none, dead `bambooless-dhoop-8inch`
+  slug removed from sitemap fallback, admin no longer writes a `bambooless` field.
+- Testing: iteration_134 — backend 7/7 pass, all requested features pass; the two
+  reported PDP bugs and the filter-row bug are fixed and re-verified by screenshot.
+- Still ON HOLD per user: retailer registration E2E, dedicated brand pages.

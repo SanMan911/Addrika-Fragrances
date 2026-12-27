@@ -265,13 +265,24 @@ function RelatedProductCard({ product }) {
       }}
     >
       <div className="relative aspect-[4/3] overflow-hidden">
-        <Image
-          src={product.image}
-          alt={product.name}
-          fill
-          sizes="(max-width: 768px) 100vw, 33vw"
-          className="object-cover group-hover:scale-105 transition-transform duration-500"
-        />
+        {product.image ? (
+          <Image
+            src={product.image}
+            alt={product.name}
+            fill
+            sizes="(max-width: 768px) 100vw, 33vw"
+            className="object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center">
+            <span
+              className="text-5xl font-bold opacity-30"
+              style={{ fontFamily: "'Playfair Display', serif", color: '#D4AF37' }}
+            >
+              {product.name?.charAt(0)}
+            </span>
+          </div>
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-[#16213e] via-transparent to-transparent" />
         <div className="absolute bottom-3 left-3 right-3">
           <p className="text-xs font-medium mb-1 text-[#D4AF37]">{product.tagline}</p>
@@ -281,11 +292,15 @@ function RelatedProductCard({ product }) {
       <div className="p-4" style={{ background: 'linear-gradient(180deg, rgba(22,33,62,0.95) 0%, rgba(26,26,46,1) 100%)' }}>
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center gap-1">
-            <Star size={14} fill="#D4AF37" color="#D4AF37" />
-            <span className="text-sm font-semibold text-white">{product.rating}</span>
-            <span className="text-xs text-gray-400">({product.reviews})</span>
+            {product.reviews > 0 && (
+              <>
+                <Star size={14} fill="#D4AF37" color="#D4AF37" />
+                <span className="text-sm font-semibold text-white">{product.rating}</span>
+                <span className="text-xs text-gray-400">({product.reviews})</span>
+              </>
+            )}
           </div>
-          <span className="text-lg font-bold text-[#D4AF37]">₹{product.sizes[0]?.price}</span>
+          <span className="text-lg font-bold text-[#D4AF37]">{product.sizes?.[0]?.price ? `₹${product.sizes[0].price}` : 'Coming soon'}</span>
         </div>
         <div className="flex items-center gap-2 text-sm font-medium text-[#D4AF37]">
           View Details
@@ -348,7 +363,8 @@ export default async function ProductPage({ params }) {
                   {product.name}
                 </h1>
                 
-                {/* Rating */}
+                {/* Rating — only once the SKU has reviews */}
+                {product.reviews > 0 && (
                 <div className="flex items-center gap-2 mb-4">
                   <div className="flex items-center">
                     {[...Array(5)].map((_, i) => (
@@ -364,6 +380,7 @@ export default async function ProductPage({ params }) {
                     {product.rating} ({product.reviews} reviews)
                   </span>
                 </div>
+                )}
                 
                 <p className="text-lg leading-relaxed text-gray-300">
                   {product.description}
@@ -371,6 +388,7 @@ export default async function ProductPage({ params }) {
               </div>
               
               {/* Notes */}
+              {product.notes?.length > 0 && (
               <div>
                 <h3 className="text-sm font-semibold mb-2 uppercase tracking-wide text-gray-500">
                   Fragrance Notes
@@ -391,6 +409,7 @@ export default async function ProductPage({ params }) {
                   ))}
                 </div>
               </div>
+              )}
               
               {/* Burn Time — hidden for bakhoor (different burn method) */}
               {product.category !== 'bakhoor' && product.burnTime && (

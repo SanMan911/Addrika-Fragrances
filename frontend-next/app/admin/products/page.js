@@ -185,7 +185,7 @@ function ProductFormModal({ product, onClose, onSaved }) {
         name: toTitleCase(form.name.trim()),
         tagline: form.tagline.trim(),
         notes: notesText.split(',').map(n => n.trim()).filter(Boolean),
-        bambooless: form.category === 'dhoop' ? form.bambooless : null,
+        bambooless: undefined,
       };
 
       const url = isEdit

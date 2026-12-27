@@ -101,6 +101,7 @@ export default function ProductActions({ product }) {
   return (
     <div className="space-y-6">
       {/* Size Selection */}
+      {product.sizes.length > 0 && (
       <div>
         <h3 className="text-sm font-semibold mb-3 uppercase tracking-wide text-gray-400">
           Select Size
@@ -133,8 +134,10 @@ export default function ProductActions({ product }) {
           ))}
         </div>
       </div>
+      )}
 
       {/* Quantity */}
+      {product.sizes.length > 0 && (
       <div>
         <h3 className="text-sm font-semibold mb-3 uppercase tracking-wide text-gray-400">
           Quantity
@@ -175,6 +178,7 @@ export default function ProductActions({ product }) {
           )}
         </div>
       </div>
+      )}
 
       {/* Actions */}
       <div className="flex flex-col sm:flex-row gap-4 pt-4">
