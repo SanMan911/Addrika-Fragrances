@@ -1,5 +1,6 @@
 import Header from '../components/Header';
 import Hero from '../components/Hero';
+import BrandStoryStrip from '../components/BrandStoryStrip';
 import AnnouncementMarquee from '../components/AnnouncementMarquee';
 import FragranceGridServer from '../components/FragranceGridServer';
 import USPSection from '../components/USPSection';
@@ -53,6 +54,7 @@ export default async function HomePage() {
     <div className="min-h-screen">
       <Header />
       <Hero />
+      <BrandStoryStrip />
       <AnnouncementMarquee />
       <FragranceGridServer initialProducts={products} />
       <USPSection />

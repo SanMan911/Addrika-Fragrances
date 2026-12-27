@@ -64,26 +64,9 @@ export default function Hero({ onBuyClick }) {
       </div>
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-40 text-center overflow-hidden">
-        {/* Logo/Brand */}
-        <div className="mb-8 sm:mb-12 animate-fade-in-up">
-          <img 
-            src={BRAND.logo.srcBrandNameGoldTransparent}
-            alt={`${BRAND.name} - ${BRAND.tagline}`} 
-            className="mx-auto"
-            data-testid="hero-logo"
-            style={{ 
-              filter: isDarkMode 
-                ? 'drop-shadow(0 2px 4px rgba(0,0,0,0.3))'
-                : 'drop-shadow(0 2px 4px rgba(0,0,0,0.15))',
-              height: 'clamp(220px, 40vw, 400px)',
-              width: 'auto'
-            }}
-          />
-        </div>
-
-        {/* House of brands */}
-        <div className="mb-8 sm:mb-12 animate-fade-in-up delay-100">
-          <BrandFamily />
+        {/* House of brands — the hero mark itself (Aarohmm + Addrika) */}
+        <div className="mb-10 sm:mb-14 animate-fade-in-up">
+          <BrandFamily variant="hero" />
         </div>
 
         {/* Tagline */}

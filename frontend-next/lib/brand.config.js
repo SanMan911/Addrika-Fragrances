@@ -43,12 +43,24 @@ const HOUSE_BRANDS = [
     name: 'Aarohmm',
     tagline: 'Where Fragrance Becomes Atmosphere…',
     logo: `${LOGO_DIR}/aarohmm-emblem-gold.png`,
+    wordmark: `${LOGO_DIR}/aarohmm-wordmark-gold.png`,
+    range: 'Bambooless dhoop',
+    storyShort:
+      'Dense, resin-rich dhoop cones that fill a whole room — no bamboo stick, no charcoal, no sharp edge to the smoke.',
+    storyLong:
+      'Aarohmm is our slow-burn house. Each bambooless cone is hand-rolled around natural resins and botanical powders, so what you smell is the material itself — never a burning stick. The result is a deep, rounded fragrance that settles into a space and stays for hours: made for meditation rooms, evening puja and long quiet mornings.',
   },
   {
     key: 'addrika',
     name: 'Addrika',
     tagline: 'Elegance in Every Scent',
     logo: `${LOGO_DIR}/addrika-logo-gold.png`,
+    wordmark: `${LOGO_DIR}/addrika-brand-name-gold-transparent.png`,
+    range: 'Agarbatti & bakhoor',
+    storyShort:
+      'Charcoal-free agarbatti and Arabian bakhoor — bright, perfumed openings with over 60% less smoke.',
+    storyLong:
+      'Addrika is our perfumery house. Charcoal-free agarbatti carry clean, lifted top notes — kesar chandan, regal rose, oriental oudh — while the loose bakhoor resins are meant for a burner, releasing warm Arabian smoke in short, luxurious bursts. Lighter smoke, brighter fragrance, built for daily rituals and for guests.',
   },
 ];
 const TAGLINE = 'Where Fragrance Becomes Atmosphere…';
@@ -60,8 +72,9 @@ const TWITTER_CREATOR = '@aarohmm_incense';
 // Parent-company mark used top-left in the site header. Drop the real file into
 // public/images/logos/ and set `src` to its path — nothing else needs touching.
 const COMPANY_LOGO = {
-  src: null,
-  alt: `${LEGAL_NAME} logo`,
+  src: 'https://customer-assets-jai6qajn.emergentagent.net/job_aarohmm-preview--3lakum3b/artifacts/fa3e0c12ccb81c8c_CT%20Logo.png',
+  srcMark: 'https://customer-assets-jai6qajn.emergentagent.net/job_aarohmm-preview--3lakum3b/artifacts/716fd9dc654cf244_Centsibl%20C%20Logo.webp',
+  alt: 'Centsibl Traders logo',
 };
 
 const BRAND = {

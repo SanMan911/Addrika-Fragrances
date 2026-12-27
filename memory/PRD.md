@@ -804,3 +804,17 @@ normal push is rejected as a non-fast-forward.
   (screenshot), brand labels baseline-aligned.
 - **Still pending (user deferred)**: retailer registration E2E (use 15-char GSTIN
   `07AAAAA0000A1Z5`), tests on hold at user's request.
+
+### Update 2026-12-27 (Company logo live, two-brand hero, Brand Story Strip)
+- **Header logo**: real Centsibl Traders artwork wired via `COMPANY_LOGO` in
+  brand.config (`src` = full wordmark on sm+, `srcMark` = red "C" on phones).
+  URLs are public Emergent asset URLs — no files copied into the repo.
+- **Hero**: the single large AAROHMM lockup removed. The hero mark is now the
+  two house brands side by side (`BrandFamily variant="hero"`) with name,
+  tagline and range per brand — only 2 logos, as the user asked.
+- **NEW `components/BrandStoryStrip.js`** mounted in `app/page.js` directly under
+  the Hero: one clickable panel per brand (short story → expands to full story +
+  "Shop <brand>" link to /products). Driven by `storyShort`/`storyLong`/`range`
+  fields added to HOUSE_BRANDS, so a third brand gets a panel automatically.
+- Verified: build clean, desktop + mobile screenshots, panel expand works.
+- Retailer registration E2E still ON HOLD per user.
